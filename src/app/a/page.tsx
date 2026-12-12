@@ -1,0 +1,205 @@
+"use client";
+
+import Link from "next/link";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { ArtifactView, type PassageDecor } from "@/components/artifact-view";
+import { Loading, NotFound } from "@/components/ui";
+import { addAnnotation, participantId, toggleReaction, useHydrated } from "@/lib/store";
+import { KIND_META } from "@/lib/annotation-meta";
+import type { Annotation, AnnotationKind, Passage, ReactionKind } from "@/lib/types";
+import { useProjectFromQuery } from "@/lib/use-project";
+
+
+const REACTIONS: { kind: ReactionKind; label: string }[] = [
+  { kind: "clear", label: "Clear" },
+  { kind: "unclear", label: "Unclear" },
+  { kind: "worried", label: "Worried" },
+  { kind: "hopeful", label: "Hopeful" },
+];
+
+const NAME_KEY = "friction-studio:display-name";
+
+function ParticipantPage() {
+  const hydrated = useHydrated();
+  const { project, annotations, reactions } = useProjectFromQuery();
+  // ?passage= deep-links from the summary straight to a passage's notes
+  const linked = useSearchParams().get("passage");
+  const [activeId, setActiveId] = useState<string | null>(linked);
+
+  if (!hydrated) return <Loading />;
+  if (!project) return <NotFound />;
+
+  const isPreview = project.status !== "published";
+  const active = project.artifact.passages.find((p) => p.id === activeId) ?? null;
+
+  const decor: Record<string, PassageDecor> = {};
+  for (const ps of project.artifact.passages) {
+    const list = annotations.filter((a) => a.passageId === ps.id);
+    decor[ps.id] = {
+      active: ps.id === activeId,
+      annotations: list.length,
+      contested: list.filter((a) => a.kind === "contest").length,
+    };
+  }
+
+  const contributors = [...new Set(annotations.map((a) => a.author))];
+
+  return (
+    <div>
+      {isPreview && (
+        <div className="bg-question-soft py-2 text-center text-sm text-question">
+          Preview: this artifact is not published yet. <Link href={`/studio/edit/?id=${project.id}`} className="underline">Back to the editor</Link>
+        </div>
+      )}
+
+      {/* 1. Land: the real thing, before the fiction */}
+      <section className="border-b border-rule bg-card/70">
+        <div className="mx-auto max-w-6xl px-5 py-8">
+          <p className="eyebrow">{project.creator.name || project.creator.org} · {project.creator.org}</p>
+          <p className="mt-2 max-w-3xl font-display text-2xl leading-snug">{project.goal.statement}</p>
+          <p className="mt-3 text-sm text-ink-soft">
+            About something real today:{" "}
+            <a href={project.grounding.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-rule underline-offset-4">
+              {project.grounding.subject}
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 lg:grid-cols-[1fr_360px]">
+        <div>
+          {/* 2. Step in */}
+          {project.artifact.frame && (
+            <p className="mx-auto mb-8 max-w-2xl border-l-2 border-future pl-4 font-display text-xl italic text-future">{project.artifact.frame}</p>
+          )}
+          <ArtifactView artifact={project.artifact} decor={decor} onPassageClick={(p) => setActiveId(p.id === activeId ? null : p.id)} />
+          <p className="mt-4 text-center text-sm text-muted">Select any passage to react, annotate or contest it.</p>
+        </div>
+
+        {/* 3–4. React and contest */}
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          {active ? (
+            <PassagePanel
+              key={active.id}
+              projectId={project.id}
+              passage={active}
+              annotations={annotations.filter((a) => a.passageId === active.id)}
+              reactionCounts={Object.fromEntries(REACTIONS.map((r) => [r.kind, reactions.filter((x) => x.passageId === active.id && x.kind === r.kind).length])) as Record<ReactionKind, number>}
+              mine={new Set(reactions.filter((x) => x.passageId === active.id && x.participantId === participantId()).map((x) => x.kind))}
+              allowed={project.engagement}
+              onClose={() => setActiveId(null)}
+            />
+          ) : (
+            <div className="space-y-5">
+              {project.engagement.seedQuestions.filter((q) => q.trim()).length > 0 && (
+                <div className="rounded-lg border border-rule bg-card p-5">
+                  <p className="eyebrow">The team is asking</p>
+                  <ul className="mt-3 space-y-3">
+                    {project.engagement.seedQuestions.filter((q) => q.trim()).map((q) => (
+                      <li key={q} className="font-display text-lg leading-snug">{q}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div className="rounded-lg border border-rule bg-card p-5 text-sm">
+                <p className="eyebrow">On the record</p>
+                <p className="mt-2 text-ink-soft">
+                  {annotations.length} annotations, {annotations.filter((a) => a.kind === "contest").length} contests,{" "}
+                  {reactions.length} reactions.
+                </p>
+                {contributors.length > 0 && (
+                  <p className="mt-2 text-ink-soft"><span className="font-medium text-ink">With thanks to</span> {contributors.join(", ")}.</p>
+                )}
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function PassagePanel({
+  projectId, passage, annotations, reactionCounts, mine, allowed, onClose,
+}: {
+  projectId: string;
+  passage: Passage;
+  annotations: Annotation[];
+  reactionCounts: Record<ReactionKind, number>;
+  mine: Set<ReactionKind>;
+  allowed: { annotate: boolean; contest: boolean; reactions: boolean };
+  onClose: () => void;
+}) {
+  const kinds = (Object.keys(KIND_META) as AnnotationKind[]).filter((k) => (k === "contest" ? allowed.contest : allowed.annotate));
+  const [kind, setKind] = useState<AnnotationKind>(kinds[0] ?? "question");
+  const [text, setText] = useState("");
+  const [name, setName] = useState(() => (typeof window !== "undefined" ? localStorage.getItem(NAME_KEY) ?? "" : ""));
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    localStorage.setItem(NAME_KEY, name);
+    addAnnotation({ projectId, passageId: passage.id, kind, text: text.trim(), author: name });
+    setText("");
+  };
+
+  return (
+    <div className="rounded-lg border border-rule bg-card">
+      <div className="flex items-start justify-between gap-3 border-b border-rule p-4">
+        <div>
+          <p className="eyebrow">Selected</p>
+          <p className="mt-1 font-display text-lg font-semibold leading-tight">{passage.heading}</p>
+        </div>
+        <button onClick={onClose} className="btn-ghost !px-2" aria-label="Close">✕</button>
+      </div>
+
+      {allowed.reactions && (
+        <div className="flex flex-wrap gap-2 border-b border-rule p-4">
+          {REACTIONS.map((r) => (
+            <button key={r.kind} onClick={() => toggleReaction(projectId, passage.id, r.kind)}
+              className={`rounded-full border px-3 py-1 text-sm transition ${mine.has(r.kind) ? "border-ink bg-ink text-paper" : "border-rule hover:border-ink/40"}`}>
+              {r.label} <span className="opacity-60">{reactionCounts[r.kind]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {kinds.length > 0 && (
+        <form onSubmit={submit} className="space-y-3 border-b border-rule p-4">
+          <div className="flex flex-wrap gap-1.5">
+            {kinds.map((k) => (
+              <button type="button" key={k} onClick={() => setKind(k)}
+                className={`rounded-full px-2.5 py-1 text-xs font-medium transition ${kind === k ? KIND_META[k].tone + " ring-1 ring-current" : "bg-paper-deep text-ink-soft"}`}>
+                {KIND_META[k].label}
+              </button>
+            ))}
+          </div>
+          <textarea rows={3} className="field text-sm" placeholder={KIND_META[kind].prompt} value={text} onChange={(e) => setText(e.target.value)} />
+          {kind === "contest" && <p className="hint !mt-0">Contested passages are visible to everyone and lead the team&apos;s summary.</p>}
+          <div className="flex gap-2">
+            <input className="field !py-1.5 text-sm" placeholder="Your name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
+            <button className="btn-primary shrink-0" disabled={!text.trim()}>Post</button>
+          </div>
+        </form>
+      )}
+
+      <ul className="max-h-[360px] divide-y divide-rule overflow-y-auto">
+        {annotations.length === 0 && <li className="p-4 text-sm text-muted">No notes yet. Be the first.</li>}
+        {[...annotations].reverse().map((a) => (
+          <li key={a.id} id={`annotation-${a.id}`} className="p-4">
+            <div className="flex items-center gap-2 text-xs">
+              <span className={`rounded-full px-2 py-0.5 font-medium ${KIND_META[a.kind].tone}`}>{KIND_META[a.kind].label}</span>
+              <span className="text-muted">{a.author}</span>
+            </div>
+            <p className="mt-1.5 text-sm">{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function Page() {
+  return <Suspense fallback={<Loading />}><ParticipantPage /></Suspense>;
+}

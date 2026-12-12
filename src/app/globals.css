@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Design tokens. Editorial, paper-and-ink, with one "friction" accent used
+   only for contest/friction moments so it keeps its meaning. */
+@theme {
+  --color-paper: #f5f1e8;
+  --color-paper-deep: #ebe4d4;
+  --color-card: #fffdf8;
+  --color-ink: #1d1b17;
+  --color-ink-soft: #4a463e;
+  --color-muted: #7a7466;
+  --color-rule: #d9d1bf;
+  --color-friction: #c8431d;
+  --color-friction-soft: #f6dfd5;
+  --color-future: #2d5a6b;
+  --color-future-soft: #dbe8ec;
+  --color-agree: #3e6b3a;
+  --color-agree-soft: #e0ecd9;
+  --color-question: #8a6514;
+  --color-question-soft: #f3e8c9;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+::selection { background: var(--color-friction-soft); }
+
+.field {
+  @apply w-full rounded-md border border-rule bg-card px-3 py-2 text-[15px] text-ink placeholder:text-muted/70
+         focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10;
+}
+.label { @apply mb-1 block text-sm font-medium text-ink; }
+.hint { @apply mt-1 text-[13px] text-muted; }
+
+.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 bg-ink text-paper hover:bg-ink-soft; }
+.btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 border border-ink/20 bg-card text-ink hover:border-ink; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 text-ink-soft hover:bg-paper-deep; }
+
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted; }
