@@ -8,7 +8,9 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", dis
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: `${SITE.name}: design fiction for real decisions`, template: `%s · ${SITE.name}` },
+  metadataBase: new URL(SITE.url),
+  openGraph: { siteName: SITE.name, type: "website" },
+  title: { default: `${SITE.name}: build and debate design fictions`, template: `%s · ${SITE.name}` },
   description: SITE.description,
 };
 

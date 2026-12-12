@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { getTemplate } from "./templates";
 import { SEED_ANNOTATIONS, SEED_PROJECTS, SEED_REACTIONS } from "./seed";
+import { FEATURED, FEATURED_IDS } from "@/content/design-fictions";
 import type {
   Annotation,
   AnnotationKind,
@@ -25,7 +26,7 @@ interface DB {
   reactions: Reaction[];
 }
 
-const KEY = "friction-studio:v1";
+const KEY = "friction-studio:v2";
 const PARTICIPANT_KEY = "friction-studio:participant";
 
 const seedDB = (): DB => ({
@@ -75,11 +76,31 @@ function subscribe(listener: () => void) {
   };
 }
 
+/**
+ * What components see: the stored DB with the featured artifacts (static content) in front.
+ * Memoised per stored snapshot so useSyncExternalStore gets a stable reference.
+ */
+const views = new WeakMap<DB, DB>();
+function view(db: DB): DB {
+  let v = views.get(db);
+  if (!v) {
+    v = { ...db, projects: [...FEATURED, ...db.projects.filter((p) => !FEATURED_IDS.has(p.id))] };
+    views.set(db, v);
+  }
+  return v;
+}
+
 const serverSnapshot = seedDB();
 
 /** React hook: the whole DB, re-rendering on any change (fine at prototype scale). */
 export function useDB(): DB {
-  return useSyncExternalStore(subscribe, load, () => serverSnapshot);
+  return useSyncExternalStore(subscribe, () => view(load()), () => view(serverSnapshot));
+}
+
+export const isFeatured = (id: string) => FEATURED_IDS.has(id);
+
+function findProject(id: string): Project | undefined {
+  return view(load()).projects.find((p) => p.id === id);
 }
 
 export const uid = (prefix = "") =>
@@ -119,6 +140,7 @@ export function createProject(templateId: TemplateId = "licence"): Project {
       annotate: true,
       contest: true,
       reactions: true,
+      fork: true,
       access: "private_link",
       seedQuestions: [""],
     },
@@ -131,16 +153,61 @@ export function createProject(templateId: TemplateId = "licence"): Project {
 }
 
 export function updateProject(id: string, patch: (p: Project) => Project) {
+  if (isFeatured(id)) return; // featured artifacts are static content
   const db = load();
   commit({
     ...db,
-    projects: db.projects.map((p) =>
-      p.id === id ? { ...patch(structuredClone(p)), updatedAt: new Date().toISOString() } : p,
-    ),
+    projects: db.projects.map((p) => {
+      if (p.id !== id) return p;
+      const next = { ...patch(structuredClone(p)), updatedAt: new Date().toISOString() };
+      // Forks stay linked to the original creator's goal: it can't be edited away.
+      if (next.forkOf) {
+        const original = findProject(next.forkOf.projectId);
+        if (original) next.goal = structuredClone(original.goal);
+      }
+      return next;
+    }),
   });
 }
 
+/**
+ * Make your own version of a published artifact. The fork keeps the original's goal
+ * (locked) and grounding, starts from a copy of its passages, and links back to it.
+ */
+export function createFork(sourceId: string): Project | null {
+  const src = findProject(sourceId);
+  if (!src || !src.engagement.fork) return null;
+  const now = new Date().toISOString();
+  const fork: Project = {
+    id: uid("prj_"),
+    createdAt: now,
+    updatedAt: now,
+    status: "draft",
+    creator: { name: "", org: "" },
+    goal: structuredClone(src.goal),
+    grounding: structuredClone(src.grounding),
+    world: structuredClone(src.world),
+    artifact: {
+      ...structuredClone(src.artifact),
+      title: `${src.artifact.title} (my version)`,
+      passages: src.artifact.passages.map((p) => ({ ...p, id: uid("ps_") })),
+    },
+    engagement: { ...structuredClone(src.engagement), access: "private_link" },
+    review: { reviewer: "", notes: "", approvedAt: null },
+    publishedAt: null,
+    forkOf: { projectId: src.id, title: src.artifact.title, creatorName: src.creator.name || src.creator.org },
+  };
+  const db = load();
+  commit({ ...db, projects: [fork, ...db.projects] });
+  return fork;
+}
+
+export function forksOf(db: DB, id: string): Project[] {
+  return db.projects.filter((p) => p.forkOf?.projectId === id && p.status === "published");
+}
+
 export function deleteProject(id: string) {
+  if (isFeatured(id)) return;
   const db = load();
   commit({
     ...db,
@@ -174,6 +241,10 @@ export function switchTemplate(id: string, templateId: TemplateId) {
 
 // ---------- Engagement ----------
 
+/*
+ * No moderation in v1. When the moderation layer arrives, annotations should pass through it here
+ * (hold, flag, or publish) before they are committed; keep the call sites unchanged.
+ */
 export function addAnnotation(input: {
   projectId: string;
   passageId: string;

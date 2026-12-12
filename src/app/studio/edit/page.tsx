@@ -5,7 +5,8 @@ import { Suspense, useState } from "react";
 import { ArtifactView } from "@/components/artifact-view";
 import { Loading, NotFound, StatusPill, Toggle } from "@/components/ui";
 import { missing, readyToPublish, STEPS, type StepId } from "@/lib/readiness";
-import { switchTemplate, uid, updateProject, useHydrated } from "@/lib/store";
+import { isFeatured, switchTemplate, uid, updateProject, useHydrated } from "@/lib/store";
+import { useSearchParams } from "next/navigation";
 import { TEMPLATES } from "@/lib/templates";
 import type { Project } from "@/lib/types";
 import { useProjectFromQuery } from "@/lib/use-project";
@@ -18,10 +19,23 @@ const ARTIFACT_STEPS: StepId[] = ["goal", "ground", "world", "make", "engage"];
 function Editor() {
   const hydrated = useHydrated();
   const { project } = useProjectFromQuery();
-  const [step, setStep] = useState<StepId>("goal");
+  const initial = useSearchParams().get("step") as StepId | null;
+  const [step, setStep] = useState<StepId>(initial && STEPS.some((s) => s.id === initial) ? initial : "goal");
 
   if (!hydrated) return <Loading />;
   if (!project) return <NotFound />;
+  if (isFeatured(project.id)) {
+    return (
+      <div className="mx-auto max-w-xl px-5 py-24 text-center">
+        <h1 className="text-3xl font-semibold">Featured artifacts can&apos;t be edited</h1>
+        <p className="mt-3 text-ink-soft">Fork it to make your own version. Your fork keeps its goal and links back to it.</p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href={`/a/?id=${project.id}`} className="btn-secondary">Open it</Link>
+          <Link href={`/studio/fork/?from=${project.id}`} className="btn-primary">Fork it</Link>
+        </div>
+      </div>
+    );
+  }
 
   const m = missing(project);
   const idx = STEPS.findIndex((s) => s.id === step);
@@ -105,6 +119,21 @@ function Editor() {
 interface StepProps { p: Project; save: (patch: Patch) => void }
 
 function GoalStep({ p, save }: StepProps) {
+  if (p.forkOf) {
+    return (
+      <div className="space-y-6">
+        <div className="rounded-lg border border-rule bg-card p-5">
+          <p className="eyebrow">Goal from the original · locked</p>
+          <p className="mt-2 font-display text-xl leading-snug">{p.goal.statement}</p>
+          <p className="hint mt-3">
+            This is a fork of <Link className="underline" href={`/a/?id=${p.forkOf.projectId}`}>{p.forkOf.title}</Link> by{" "}
+            {p.forkOf.creatorName}. Forks stay linked to the original creator&apos;s goal, so every version answers the same question.
+          </p>
+        </div>
+        <CreatorFields p={p} save={save} />
+      </div>
+    );
+  }
   const goalTypes = [
     { id: "educate", label: "Educate", hint: "Teach users how the product works and where it fails", enabled: true },
     { id: "debate", label: "Debate", hint: "Open a policy or legal question (coming later)", enabled: false },
@@ -132,19 +161,25 @@ function GoalStep({ p, save }: StepProps) {
           onChange={(e) => save((x) => ({ ...x, goal: { ...x.goal, statement: e.target.value } }))} />
         <p className="hint">Who should come away knowing or deciding what? Participants see this first.</p>
       </div>
+      <CreatorFields p={p} save={save} />
+    </div>
+  );
+}
+
+function CreatorFields({ p, save }: StepProps) {
+  return (
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="label" htmlFor="org">Team or organisation</label>
+          <label className="label" htmlFor="org">Team or organization (optional)</label>
           <input id="org" className="field" value={p.creator.org} placeholder="Acme AI"
             onChange={(e) => save((x) => ({ ...x, creator: { ...x.creator, org: e.target.value } }))} />
         </div>
         <div>
-          <label className="label" htmlFor="name">Your name or team name (shown on the page)</label>
-          <input id="name" className="field" value={p.creator.name} placeholder="Trust & Safety team"
+          <label className="label" htmlFor="name">Your name (shown on the page)</label>
+          <input id="name" className="field" value={p.creator.name} placeholder="Ana Ruiz"
             onChange={(e) => save((x) => ({ ...x, creator: { ...x.creator, name: e.target.value } }))} />
         </div>
       </div>
-    </div>
   );
 }
 
@@ -310,13 +345,13 @@ function EngageStep({ p, save }: StepProps) {
         <Toggle label="Annotate" hint="Agree, ask a question, or say how it would affect them" checked={e.annotate} onChange={(v) => set({ annotate: v })} />
         <Toggle label="Contest" hint="Mark a passage as contested, with a reason. Visible to everyone." checked={e.contest} onChange={(v) => set({ contest: v })} />
         <Toggle label="One-tap reactions" hint="Clear, unclear, worried, hopeful: for low-effort visitors" checked={e.reactions} onChange={(v) => set({ reactions: v })} />
-        <Toggle label="Fork, vote, expert responses" hint="Coming in a later version" checked={false} disabled onChange={() => {}} />
+        <Toggle label="Fork" hint="Participants can make their own version. Forks keep your goal and link back." checked={e.fork} onChange={(v) => set({ fork: v })} />
       </div>
       <div>
         <span className="label">Who can join</span>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Toggle label="Private link" hint="Share with a beta group or in an onboarding email" checked onChange={() => {}} />
-          <Toggle label="Public commons" hint="Coming in a later version" checked={false} disabled onChange={() => {}} />
+          <Toggle label="Private link" hint="Only people you share the link with" checked={e.access === "private_link"} onChange={() => set({ access: "private_link" })} />
+          <Toggle label="Public library" hint="Listed in the library for anyone to read, annotate and fork. Not moderated yet." checked={e.access === "public"} onChange={() => set({ access: "public" })} />
         </div>
       </div>
       <div>
@@ -347,8 +382,8 @@ function ReviewStep({ p }: { p: Project }) {
   return (
     <div className="space-y-6">
       <p className="max-w-2xl text-ink-soft">
-        Before anything ships, someone from legal or trust &amp; safety reads the artifact: which failure modes are shown
-        publicly is a real decision. Editing earlier steps after sign-off clears it.
+        Optional. Ask someone to read the artifact before it goes out: a colleague, or legal or trust &amp; safety if it
+        is about a real product. Their sign-off is recorded. Editing earlier steps after sign-off clears it.
       </p>
       <div className="rounded-lg bg-paper-deep p-6"><ArtifactView artifact={p.artifact} /></div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -387,11 +422,14 @@ function ReviewStep({ p }: { p: Project }) {
 
 function PublishStep({ p }: { p: Project }) {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== "undefined" ? `${window.location.origin}/a/?id=${p.id}` : "";
+  const url = typeof window !== "undefined" ? `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/a/?id=${p.id}` : "";
   if (p.status === "published") {
     return (
       <div className="space-y-5">
-        <div className="rounded-lg bg-agree-soft p-5 text-agree">Published {p.publishedAt && new Date(p.publishedAt).toLocaleDateString()}. Share this link with your users.</div>
+        <div className="rounded-lg bg-agree-soft p-5 text-agree">
+          Published {p.publishedAt && new Date(p.publishedAt).toLocaleDateString()}
+          {p.engagement.access === "public" ? <> and listed in the <Link href="/library/" className="underline">public library</Link>.</> : ". Share this link with the people you want to hear from."}
+        </div>
         <div className="flex gap-2">
           <input readOnly className="field font-mono text-sm" value={url} onFocus={(e) => e.currentTarget.select()} />
           <button className="btn-primary" onClick={() => { navigator.clipboard.writeText(url); setCopied(true); }}>{copied ? "Copied" : "Copy"}</button>
@@ -418,7 +456,7 @@ function PublishStep({ p }: { p: Project }) {
       )}
       <button className="btn-primary" disabled={!ready}
         onClick={() => updateProject(p.id, (x) => ({ ...x, status: "published", publishedAt: new Date().toISOString() }))}>
-        Publish as a private link
+        {p.engagement.access === "public" ? "Publish to the public library" : "Publish as a private link"}
       </button>
     </div>
   );

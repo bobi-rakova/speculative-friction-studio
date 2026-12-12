@@ -1,13 +1,19 @@
-// One place for naming and links, so the working name is easy to change.
+// One place for naming and links.
 export const SITE = {
-  name: "Friction Studio",
+  name: "Speculative Friction Studio",
+  shortName: "SF Studio",
+  /** Planned domain (not registered yet). Used for metadata and absolute share links. */
+  domain: "speculativefriction.tech",
+  url: "https://speculativefriction.tech",
   tagline: "Build artifacts from possible futures. Debate them in the present.",
   description:
-    "A studio where product teams, researchers and educators build design fiction artifacts and invite people to annotate, contest and respond to them.",
+    "A studio where people build design fiction artifacts and invite others to annotate, contest and fork them, so the debate can feed back into real products and policy.",
   parent: { name: "Speculative Friction", url: "https://speculativefriction.org" },
+  designFictionsUrl: "https://speculativefriction.org/designfictions",
 };
 
 export const NAV = [
+  { href: "/library/", label: "Library" },
   { href: "/method/", label: "Method" },
   { href: "/templates/", label: "Templates" },
   { href: "/studio/", label: "Studio" },

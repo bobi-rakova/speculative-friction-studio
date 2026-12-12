@@ -2,7 +2,7 @@ import type { Annotation, Project, Reaction } from "./types";
 
 // Example data so the studio, participant page and summary are never empty.
 // "Nightlight" is a fictional companion app; the artifact follows the example
-// in the user-journeys doc ("Your companion's licence, 2031").
+// in the user-journeys doc ("Your companion's license, 2031").
 
 const P = "prj_example";
 
@@ -33,9 +33,9 @@ export const SEED_PROJECTS: Project[] = [
     },
     artifact: {
       templateId: "licence",
-      title: "Your companion's licence, 2031",
+      title: "Your companion's license, 2031",
       frame:
-        "It is 2031. You have used Nightlight for two years. Before it updates, it asks you to re-read the licence it operates under.",
+        "It is 2031. You have used Nightlight for two years. Before it updates, it asks you to re-read the license it operates under.",
       passages: [
         {
           id: "ps_1",
@@ -73,6 +73,7 @@ export const SEED_PROJECTS: Project[] = [
       annotate: true,
       contest: true,
       reactions: true,
+      fork: true,
       access: "private_link",
       seedQuestions: [
         "Would you want a human to take over in the moment described in clause 3?",

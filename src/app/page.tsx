@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArtifactView } from "@/components/artifact-view";
-import { SEED_PROJECTS } from "@/lib/seed";
+import { FEATURED, TERMS_WE_SERVE_WITH } from "@/content/design-fictions";
 import { SITE } from "@/lib/site";
 
-const example = SEED_PROJECTS[0];
+const hero = TERMS_WE_SERVE_WITH;
 
 const LOOP = [
   { n: "01", title: "Set a goal", body: "One sentence: who should come away knowing or deciding what. Ground it in a real product page, bill or case." },
-  { n: "02", title: "Build the artifact", body: "Worldbuild a moment a few years out, then make the thing from that future: a licence, a label, an incident report." },
+  { n: "02", title: "Build the artifact", body: "Worldbuild a moment a few years out, then make the thing from that future: a license, a label, an incident report." },
   { n: "03", title: "Invite friction", body: "People annotate, contest clauses and say how it would affect them. Disagreement is visible, not buried." },
   { n: "04", title: "Bring it back", body: "A summary traced to every annotation goes back to the team: into the roadmap, the help docs, the audit file." },
 ];
@@ -31,16 +31,15 @@ export default function Home() {
           <p className="mt-6 max-w-xl text-lg text-ink-soft">{SITE.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/studio/new/" className="btn-primary px-5 py-2.5">Start an artifact</Link>
-            <Link href={`/a/?id=${example.id}`} className="btn-secondary px-5 py-2.5">Try the example as a participant</Link>
+            <Link href="/library/" className="btn-secondary px-5 py-2.5">Explore the library</Link>
           </div>
         </div>
         <div className="relative">
           <div className="absolute -inset-4 -rotate-2 rounded-lg bg-paper-deep" aria-hidden />
           <div className="relative max-h-[520px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-            <ArtifactView
-              artifact={example.artifact}
-              decor={{ ps_3: { contested: 1, annotations: 3 }, ps_4: { contested: 1, annotations: 3 } }}
-            />
+            <Link href={`/a/?id=${hero.id}`} aria-label={`Open ${hero.artifact.title}`}>
+              <ArtifactView artifact={hero.artifact} decor={{ "twsw-3": { contested: 1, annotations: 2 } }} />
+            </Link>
           </div>
         </div>
       </section>
@@ -59,6 +58,27 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Library */}
+      <section className="mx-auto max-w-6xl px-5 pt-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">From the library</p>
+            <h2 className="mt-2 text-3xl font-semibold">Where Speculative Friction started</h2>
+          </div>
+          <Link href="/library/" className="btn-ghost">See the library →</Link>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {FEATURED.map((p) => (
+            <Link key={p.id} href={`/a/?id=${p.id}`} className="group rounded-lg border border-rule bg-card p-6 transition hover:border-ink/40">
+              <p className="eyebrow">{p.creator.name}</p>
+              <h3 className="mt-2 text-2xl font-semibold group-hover:underline">{p.artifact.title}</h3>
+              <p className="mt-2 text-[15px] text-ink-soft">{p.blurb}</p>
+              <p className="mt-4 text-sm font-medium">Read, contest or fork it · see how it was built</p>
+            </Link>
+          ))}
         </div>
       </section>
 

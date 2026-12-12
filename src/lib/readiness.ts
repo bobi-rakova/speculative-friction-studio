@@ -8,9 +8,9 @@ export const STEPS: { id: StepId; label: string; blurb: string }[] = [
   { id: "ground", label: "Ground it", blurb: "The real product page it's about" },
   { id: "world", label: "Worldbuild", blurb: "One person, one moment, 1–3 years out" },
   { id: "make", label: "Make the artifact", blurb: "Pick a template and write it" },
-  { id: "engage", label: "Choose how others engage", blurb: "Annotate, contest, react" },
-  { id: "review", label: "Team review", blurb: "Legal or trust & safety sign-off" },
-  { id: "publish", label: "Publish", blurb: "Share a private link" },
+  { id: "engage", label: "Choose how others engage", blurb: "Annotate, contest, fork; who can see it" },
+  { id: "review", label: "Get a second read", blurb: "Optional sign-off from a colleague" },
+  { id: "publish", label: "Publish", blurb: "Private link or public library" },
 ];
 
 const isUrl = (s: string) => {
@@ -29,7 +29,7 @@ export function missing(p: Project): Record<StepId, string[]> {
   return {
     goal: [
       p.goal.statement.trim().length < 15 && "Write the goal as one full sentence",
-      !p.creator.org.trim() && "Add your team or organisation",
+      !(p.creator.name.trim() || p.creator.org.trim()) && "Add your name, so participants know who made it",
     ].filter(Boolean) as string[],
     ground: [
       !p.grounding.subject.trim() && "Name the feature or product it's about",
@@ -49,7 +49,7 @@ export function missing(p: Project): Record<StepId, string[]> {
       !(p.engagement.annotate || p.engagement.contest || p.engagement.reactions) && "Turn on at least one way to engage",
       !p.engagement.seedQuestions.some((q) => q.trim()) && "Add at least one seed question",
     ].filter(Boolean) as string[],
-    review: [!p.review.approvedAt && "Get sign-off from a reviewer"].filter(Boolean) as string[],
+    review: [], // optional in the solo studio
     publish: [p.status !== "published" && "Publish the page"].filter(Boolean) as string[],
   } as Record<StepId, string[]>;
 }

@@ -1,22 +1,50 @@
-# Friction Studio
+# Speculative Friction Studio
 
 A studio where people build and debate design fiction artifacts, building on
-[Speculative Friction](https://speculativefriction.org). *Friction Studio* is a working name; change it in `src/lib/site.ts`.
+[Speculative Friction](https://speculativefriction.org). Planned home: **speculativefriction.tech** (not registered yet).
 
-The first version follows the **product team** path from the *Design fiction studio: user journeys* doc:
+## What's in the MVP
 
-1. **Set the goal**: the "educate" goal type; one sentence on who should come away knowing what.
-2. **Ground it**: one link to the real product page or help docs.
-3. **Worldbuild**: one person, one moment 1–3 years out, friction points, and a hopeful-future prompt.
-4. **Make the artifact**: three starter templates (terms or licence, product label, incident report), a "you are here" frame, a live participant preview.
-5. **Choose how others engage**: annotate, contest, one-tap reactions, seed questions; private link.
-6. **Team review**: legal or trust & safety sign-off. Editing earlier steps clears it.
-7. **Publish**: a private link to share with users.
+**Solo studio.** One creator works through seven steps: set the goal, ground it in something real, worldbuild, make the
+artifact, choose how others engage, an optional second read, and publish. There are three starter templates
+(terms or license, product label, incident report) and a "preview as a participant" view.
 
-Participants land on the goal and the real thing first, step into the fiction, then react, annotate
-(agree, question, "this would affect me") or contest any passage. Contested passages are visible to everyone.
-The **team summary** groups contested clauses, misunderstood features, failure modes and endorsements.
-Every item links back to its annotations and shows participant counts. It exports as Markdown.
+**Public library** (`/library/`). Artifacts anyone can read, annotate, contest and fork. It opens with Bobbi's two
+existing design fictions, each with a "How it was built" timeline:
+
+- **Terms-we-Serve-with**, by Bogdana Rakova, Renee Shelby and Megan Ma
+- **AI agent social license**, by Bogdana Rakova
+
+These two live in `src/content/design-fictions.ts` and ship with the site, so they always appear. They can't be
+edited or deleted from the studio. Below them, creators' artifacts published with "Public library" access are listed.
+
+**Participant page** (`/a/?id=…`). Visitors land on the goal and the real thing it's about, step into the fiction,
+then react to, annotate, contest or fork any passage. Contested passages are visible to everyone.
+
+**Forks stay linked to the original creator's goal.** A fork copies the artifact, keeps the original's goal locked
+(enforced in `store.ts`, not just hidden in the UI), and links back. Published forks are listed on the original's page.
+
+**Summary** (`/a/summary/?id=…`). Contested passages, questions, "this would affect me" notes and endorsements,
+each traced to its annotations, plus participant counts. It exports as Markdown.
+
+**No moderation yet.** Annotations publish immediately. `addAnnotation` in `src/lib/store.ts` is where the
+moderation layer will go.
+
+## Before it goes live
+
+1. **Check the two histories.** speculativefriction.org/designfictions couldn't be read when these were written.
+   Each entry marked `needsReview: true` in `src/content/design-fictions.ts` needs checking against that page: fill in
+   dates, fix any wording, then remove the flag. While any flag remains, the page says "This history is being confirmed".
+   The five Terms-we-Serve-with passages and the TwSw paper link also need a check.
+2. **Shared storage.** Everything is saved in the visitor's browser (`localStorage`). The two featured artifacts
+   work for everyone, but:
+   - annotations on them are visible only to the person who wrote them;
+   - artifacts other people publish to the library appear only in their own browser.
+
+   To make the library truly public, add a backend (accounts plus a database, for example Supabase) behind
+   `src/lib/store.ts`. That's the only module that touches storage.
+3. **Register speculativefriction.tech** and point it at the host (see below).
+4. **Moderation**, before or soon after the library takes public contributions from strangers.
 
 ## Run it locally
 
@@ -27,51 +55,56 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Production build (a fully static site in `out/`, deployable to GitHub Pages, Netlify, Vercel, or any file host):
+Production build (a static site in `out/`):
 
 ```bash
 npm run build
-npx serve out      # or: python3 -m http.server -d out 3000
+python3 -m http.server -d out 3000
 ```
 
-An example artifact ("Your companion's licence, 2031", for the fictional Nightlight app) is seeded on first load.
-**Studio → Reset to example data** restores it.
+## Deploy
+
+**GitHub Pages:** `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+
+1. In the repo, go to Settings → Pages → Source and choose "GitHub Actions".
+2. Until the domain exists, the site is served at `https://<user>.github.io/<repo>/`. The workflow sets the sub-path
+   automatically.
+3. Once speculativefriction.tech is registered:
+   - add it under Settings → Pages → Custom domain;
+   - point its DNS at GitHub Pages;
+   - set the repository variable `CUSTOM_DOMAIN=true`.
+
+Vercel or Netlify also work with no configuration: build with `npm run build` and publish `out/`.
 
 ## How it's built
 
-- Next.js (App Router), React, TypeScript and Tailwind CSS v4, exported as static files.
-- **Storage is browser-only for now** (`localStorage`). A published link only works in the browser that created it.
-  All reads and writes go through `src/lib/store.ts`, so adding a backend means replacing that one module.
-- Pages use query parameters (`/a/?id=…`) instead of dynamic routes, so the site stays statically exportable.
+- Next.js (App Router), React, TypeScript, Tailwind CSS v4, exported as static files.
+- Pages use query parameters (`/a/?id=…`) rather than dynamic routes, so the site stays static.
+- `NEXT_PUBLIC_BASE_PATH` serves the build from a sub-path.
 
 ```
 src/
   app/
     page.tsx              Landing
+    library/              Public library (featured artifacts and community artifacts)
     method/               The method and its sources
     templates/            Template gallery
-    studio/               Dashboard, /new, /edit (7-step creator flow)
-    a/                    Participant page; a/summary/ is the team summary
-  components/
-    artifact-view.tsx     Renders an artifact in its template's style (shared by preview and participant page)
-    chrome.tsx, ui.tsx    Header, footer, shared UI
+    studio/               Dashboard, /new, /fork, /edit (seven-step creator flow)
+    a/                    Participant page; a/summary/ is the debate summary
+  content/
+    design-fictions.ts    Terms-we-Serve-with and the AI agent social license, with their histories
+  components/             Artifact renderer, page chrome, shared UI
   lib/
-    types.ts              Domain model (Project, Passage, Annotation, Reaction…)
-    templates.ts          Starter templates
-    store.ts              Storage. Swap this for an API.
+    types.ts              Domain model
+    store.ts              Storage, forks, moderation hook. Swap for an API.
     readiness.ts          Per-step completeness and publish gating
     summary.ts            Summary building and Markdown export
-    seed.ts               Example data
+    templates.ts, seed.ts Starter templates; the Nightlight example (a fictional product)
+    site.ts               Name, domain, navigation
 ```
 
 ## Not in this version
 
-These are deliberately left out of v1, per the journeys doc: group rooms and facilitator tools, expert invites,
-forks, voting, the public commons, and the debate and co-design goal types. The data model already has room for them
-(`GoalType`, `AccessMode`).
-
-## Next steps
-
-- A backend (accounts, shared storage, real share links). Supabase or a small Postgres API behind `store.ts`.
-- Moderation for public pages.
-- An optional AI-drafted summary narrative that cites the same traceable items.
+Group rooms and facilitator tools, expert invites, voting, and classroom access. The data model leaves room for
+them (`AccessMode`, `GoalType`). New creators can pick only the "educate" goal type for now. The featured artifacts
+use "co-design" and "debate", and forks inherit those.

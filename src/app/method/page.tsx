@@ -16,9 +16,9 @@ const PRINCIPLES = [
     body: "Any participant can mark a passage as contested and give a reason. Contested passages are visible to everyone, and they lead the summary, not its footnotes.",
   },
   {
-    title: "Licences are social, not only legal",
-    source: "The AI agent social licence",
-    body: "An agreement between a product and the people it serves is negotiated. Artifacts like licences and labels make that negotiation concrete enough to argue about.",
+    title: "Licenses are social, not only legal",
+    source: "The AI agent social license",
+    body: "An agreement between a product and the people it serves is negotiated. Artifacts like licenses and labels make that negotiation concrete enough to argue about.",
   },
   {
     title: "Speculative specificity",

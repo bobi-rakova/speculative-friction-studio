@@ -44,12 +44,15 @@ export interface ArtifactContent {
   passages: Passage[];
 }
 
-export type AccessMode = "private_link"; // later: "group" | "class" | "public"
+/** private_link: anyone with the link. public: also listed in the public library. (later: "group" | "class") */
+export type AccessMode = "private_link" | "public";
 
 export interface EngagementSettings {
   annotate: boolean;
   contest: boolean;
   reactions: boolean;
+  /** Let participants make their own version. Forks stay linked to the original creator's goal. */
+  fork: boolean;
   access: AccessMode;
   seedQuestions: string[];
 }
@@ -59,6 +62,23 @@ export interface Review {
   reviewer: string;
   notes: string;
   approvedAt: string | null;
+}
+
+/** One step in how an artifact was built: a workshop, a paper, a pilot. */
+export interface Milestone {
+  /** Free text ("2023", "Spring 2024"), left empty when not confirmed. */
+  when: string;
+  title: string;
+  body: string;
+  link?: { label: string; url: string };
+  /** True until the entry has been checked against speculativefriction.org/designfictions. */
+  needsReview?: boolean;
+}
+
+export interface ForkOf {
+  projectId: string;
+  title: string;
+  creatorName: string;
 }
 
 export interface Project {
@@ -74,6 +94,14 @@ export interface Project {
   engagement: EngagementSettings;
   review: Review;
   publishedAt: string | null;
+  /** Set when this project is a fork. Its goal is the original's and cannot be edited. */
+  forkOf?: ForkOf | null;
+  /** Shown on the artifact page: how it was built. Used by the featured artifacts. */
+  history?: Milestone[];
+  /** Featured artifacts are pinned to the top of the public library. */
+  featured?: boolean;
+  /** One-paragraph description for library cards. */
+  blurb?: string;
 }
 
 export type AnnotationKind = "agree" | "question" | "affects_me" | "contest";

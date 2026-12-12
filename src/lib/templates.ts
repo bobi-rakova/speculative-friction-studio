@@ -16,10 +16,10 @@ export interface ArtifactTemplate {
 export const TEMPLATES: ArtifactTemplate[] = [
   {
     id: "licence",
-    name: "Terms or licence",
+    name: "Terms or license",
     kind: "Legal document",
     description:
-      "Terms of service or a licence from the future: what the product may do, what users can refuse, and how disputes are settled.",
+      "Terms of service or a license from the future: what the product may do, what users can refuse, and how disputes are settled.",
     bestFor: "Consent, data use, hand-offs to humans, revoking access",
     defaultTitle: "Terms of service, 2029",
     starter: [
