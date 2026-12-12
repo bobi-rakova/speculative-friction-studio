@@ -1,10 +1,9 @@
-import type { Annotation, Project, Reaction, ReactionKind } from "./types";
+import type { Annotation, Project, Reaction, ReactionKind, SummaryDraft, SummarySection } from "./types";
 
 /**
- * The team summary: the bridge from fiction back to the product.
- * Deterministic and fully traceable: every item links to the annotations behind it,
- * and the header shows who took part, so readers can judge representativeness.
- * (An AI-drafted narrative can sit on top of this later; it should cite these same items.)
+ * The evidence behind a summary: annotations grouped by kind and passage, plus counts of who took part,
+ * so readers can judge representativeness. The written summary itself (AI draft, team-edited) lives in
+ * summary-draft.ts and cites these same annotations.
  */
 
 export interface PassageFinding {
@@ -71,28 +70,48 @@ export function buildSummary(
   };
 }
 
-/** Plain-text export the team can paste into a roadmap ticket or an audit file. */
-export function summaryToMarkdown(project: Project, s: Summary): string {
-  const section = (title: string, items: PassageFinding[]) =>
-    items.length === 0
-      ? ""
-      : `\n## ${title}\n\n` +
-        items
-          .map(
-            (f) =>
-              `- **${f.heading}** (${f.annotations.length})\n` +
-              f.annotations.map((a) => `  - "${a.text}" (${a.author})`).join("\n"),
-          )
-          .join("\n") +
-        "\n";
-  return (
-    `# Summary: ${project.artifact.title}\n\n` +
-    `Goal: ${project.goal.statement}\n\n` +
-    `Grounded in: ${project.grounding.subject} (${project.grounding.sourceUrl})\n\n` +
-    `Who took part: ${s.participants} people, ${s.annotations} annotations, ${s.reactions} reactions.\n` +
-    section("Contested clauses", s.contested) +
-    section("Features people did not understand", s.misunderstood) +
-    section("Failure modes users raised", s.failureModes) +
-    section("What people endorsed", s.endorsed)
-  );
+/**
+ * Markdown export of the team's summary. Each point carries footnote-style references to the
+ * comments behind it, so the summary stays traceable wherever it's pasted.
+ */
+export function summaryToMarkdown(
+  project: Project,
+  s: Summary,
+  draft: SummaryDraft,
+  annotations: Annotation[],
+  sectionLabels: Record<SummarySection, string>,
+  sectionOrder: SummarySection[],
+): string {
+  // Comment numbers match the summary page: position in `annotations` (oldest first), from 1.
+  const byId = new Map(annotations.map((a) => [a.id, a]));
+  const numberOf = new Map(annotations.map((a, i) => [a.id, i + 1]));
+  const cited = new Set<string>();
+  const ref = (id: string) => {
+    cited.add(id);
+    return `[${numberOf.get(id)}]`;
+  };
+  const status = draft.reviewedAt
+    ? `Reviewed by ${draft.reviewedBy || "the team"} on ${draft.reviewedAt.slice(0, 10)}.`
+    : "DRAFT: not yet reviewed by the team.";
+  const origin = draft.draftedBy === "outline" ? "Written by the team from an outline." : `Drafted by AI (${draft.draftedBy})${draft.editedAt ? " and edited by the team" : ""}.`;
+
+  let out = `# Summary: ${project.artifact.title}\n\n${status} ${origin}\n\n`;
+  out += `Goal: ${project.goal.statement}\n\nWho took part: ${s.participants} people, ${s.annotations} comments, ${s.reactions} reactions.\n\n`;
+  if (draft.overview) out += `${draft.overview}\n`;
+  for (const sec of sectionOrder) {
+    const pts = draft.points.filter((p) => p.section === sec);
+    if (!pts.length) continue;
+    out += `\n## ${sectionLabels[sec]}\n\n`;
+    out += pts.map((p) => `- ${p.text} ${p.annotationIds.filter((id) => byId.has(id)).map(ref).join("")}`.trimEnd()).join("\n") + "\n";
+  }
+  if (cited.size) {
+    out += `\n## Comments cited\n\n`;
+    for (const id of [...cited].sort((x, y) => numberOf.get(x)! - numberOf.get(y)!)) {
+      const a = byId.get(id)!;
+      const n = numberOf.get(id);
+      const passage = project.artifact.passages.find((p) => p.id === a.passageId)?.heading ?? "";
+      out += `${n}. "${a.text}" (${a.author}, on ${passage})\n`;
+    }
+  }
+  return out;
 }

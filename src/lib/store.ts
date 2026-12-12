@@ -10,6 +10,7 @@ import type {
   Project,
   Reaction,
   ReactionKind,
+  SummaryDraft,
   TemplateId,
 } from "./types";
 
@@ -24,6 +25,8 @@ interface DB {
   projects: Project[];
   annotations: Annotation[];
   reactions: Reaction[];
+  /** Debate summaries by project id (kept apart from projects so featured artifacts can have one). */
+  summaries?: Record<string, SummaryDraft>;
 }
 
 const KEY = "friction-studio:v2";
@@ -214,6 +217,7 @@ export function deleteProject(id: string) {
     projects: db.projects.filter((p) => p.id !== id),
     annotations: db.annotations.filter((a) => a.projectId !== id),
     reactions: db.reactions.filter((r) => r.projectId !== id),
+    summaries: Object.fromEntries(Object.entries(db.summaries ?? {}).filter(([k]) => k !== id)),
   });
 }
 
@@ -281,6 +285,27 @@ export function toggleReaction(projectId: string, passageId: string, kind: React
       ? db.reactions.filter((r) => r !== existing)
       : [...db.reactions, { id: uid("rx_"), projectId, passageId, kind, participantId: pid }],
   });
+}
+
+// ---------- Summaries ----------
+
+export function getSummary(db: DB, projectId: string): SummaryDraft | null {
+  return db.summaries?.[projectId] ?? null;
+}
+
+export function saveSummary(projectId: string, draft: SummaryDraft | null) {
+  const db = load();
+  const summaries = { ...(db.summaries ?? {}) };
+  if (draft) summaries[projectId] = draft;
+  else delete summaries[projectId];
+  commit({ ...db, summaries });
+}
+
+/** A team edit. Any edit clears "reviewed": the team signs off on what it will actually use. */
+export function editSummary(projectId: string, patch: (d: SummaryDraft) => SummaryDraft) {
+  const current = load().summaries?.[projectId];
+  if (!current) return;
+  saveSummary(projectId, { ...patch(structuredClone(current)), editedAt: new Date().toISOString(), reviewedAt: null });
 }
 
 /** Dev helper: restore the example data. */

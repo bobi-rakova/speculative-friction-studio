@@ -104,6 +104,33 @@ export interface Project {
   blurb?: string;
 }
 
+export type SummarySection = "contested" | "misunderstood" | "failure_modes" | "endorsed" | "next_steps";
+
+/** One point in the summary. Every point should cite the comments behind it. */
+export interface SummaryPoint {
+  id: string;
+  section: SummarySection;
+  text: string;
+  /** Ids of the annotations this point is based on. */
+  annotationIds: string[];
+  /** True once someone on the team has edited or written this point. */
+  edited?: boolean;
+}
+
+export interface SummaryDraft {
+  overview: string;
+  points: SummaryPoint[];
+  /** "claude-opus-5-5" (or a fallback model) for an AI draft; "outline" for the no-AI starting point. */
+  draftedBy: string;
+  draftedAt: string;
+  /** How many annotations existed when the draft was made, to flag newer comments. */
+  annotationCount: number;
+  editedAt: string | null;
+  /** Set when the team marks the summary ready to use. Editing again clears it. */
+  reviewedAt: string | null;
+  reviewedBy: string;
+}
+
 export type AnnotationKind = "agree" | "question" | "affects_me" | "contest";
 
 export interface Annotation {
