@@ -1,7 +1,7 @@
 // One place for naming and links.
 export const SITE = {
-  name: "Speculative Friction Studio",
-  shortName: "SF Studio",
+  name: "Speculative Friction in AI Design and Governance Studio",
+  shortName: "SF AI Studio",
   /** Planned domain (not registered yet). Used for metadata and absolute share links. */
   domain: "speculativefriction.tech",
   url: "https://speculativefriction.tech",

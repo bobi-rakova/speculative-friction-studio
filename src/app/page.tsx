@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArtifactView } from "@/components/artifact-view";
+import { ScenarioTimeline } from "@/components/scenario-timeline";
 import { FEATURED, TERMS_WE_SERVE_WITH } from "@/content/design-fictions";
 import { SITE } from "@/lib/site";
 
@@ -42,6 +43,28 @@ export default function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Problem */}
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <p className="eyebrow">The problem</p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-semibold">A future you can&apos;t argue with doesn&apos;t move anything</h2>
+        <p className="mt-4 max-w-2xl text-ink-soft">
+          Most AI foresight — trend reports, scenario decks, board memos — describes what might happen at a level no
+          one can act on. &ldquo;AI companions may affect how children form attachments&rdquo; is a sentence everyone
+          nods at and no one can contest, fork, or hold a team to. The studio&apos;s bet: dialogue toward prosocial
+          goals needs friction at the level of a clause, a chat log, a form field — not a scenario.
+        </p>
+        <p className="mt-10 text-sm font-medium text-muted">
+          Twelve years of how AI&apos;s future has been imagined in public — a book, essays, government reports, a
+          paper, a video — placed on the actual day each appeared. Hover a dot. Each is a forecast; none was built to
+          be argued with.
+        </p>
+        <ScenarioTimeline />
+        <p className="mt-3 max-w-2xl font-medium">
+          That&apos;s the difference the studio is built around: not a forecast you nod at, but an artifact someone
+          has to answer to.
+        </p>
       </section>
 
       {/* Loop */}
