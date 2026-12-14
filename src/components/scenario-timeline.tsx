@@ -54,12 +54,19 @@ function layout(): number[] {
 }
 const POSITION = layout();
 
-const TICK_YEARS = [2014, 2016, 2018, 2020, 2022, 2024, 2026];
+const TICK_YEARS = [2014, 2016, 2018, 2020, 2022, 2024, 2025, 2026];
+/**
+ * Where 1 January of a year falls between the dots on either side of it, so a
+ * dot is always to the right of its own year's label and left of the next.
+ * 2014 starts before the first dot, so its label sits at the start of the axis.
+ */
 function tickPercent(year: number): number {
-  // Ticks follow the same blend so they land under the dots they're meant to read against.
-  const linear = ((toDays(`${year}-01-01`) - MIN_DAY) / SPAN) * 100;
-  const rank = ((year - 2014) / (2026 - 2014)) * 100;
-  return ALPHA * linear + (1 - ALPHA) * rank;
+  const day = toDays(`${year}-01-01`);
+  const next = DAYS.findIndex((d) => d >= day);
+  if (next === 0) return 0;
+  if (next === -1) return 100;
+  const t = (day - DAYS[next - 1]) / (DAYS[next] - DAYS[next - 1]);
+  return POSITION[next - 1] + t * (POSITION[next] - POSITION[next - 1]);
 }
 const TICKS = TICK_YEARS.map((year) => ({ year, percent: tickPercent(year) }));
 

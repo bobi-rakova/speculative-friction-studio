@@ -15,9 +15,8 @@ export default function LibraryPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Public library" title="Design fictions, open for debate">
-        Artifacts from possible futures that anyone can read, annotate, contest and fork. Start with the two that began
-        Speculative Friction, and see how each was built.
+      <PageHeader title="Design fictions, open for debate">
+        Artifacts from possible futures that anyone can read, annotate, contest and build on. Our vision is that they make scenarios easier to engage with and debate. Interact with the collective experiments below and create your own in the Studio.
       </PageHeader>
 
       <section className="mx-auto max-w-6xl space-y-8 px-5">

@@ -45,19 +45,22 @@ export default function Home() {
             <Link href="/library/" className="btn-secondary px-5 py-2.5">Explore the library</Link>
           </div>
         </div>
-        <div className="relative">
-          <div className="absolute -inset-4 -rotate-2 rounded-lg bg-accent-soft" aria-hidden />
-          <div className="relative overflow-hidden rounded-lg">
-            <Image
-              src="/images/hero.webp"
-              alt="A person and a robot, each reaching out an offered hand toward the other"
-              width={1200}
-              height={921}
-              className="h-auto w-full"
-              priority
-            />
+        <figure>
+          <div className="relative">
+            <div className="absolute -inset-4 -rotate-2 rounded-lg bg-accent-soft" aria-hidden />
+            <div className="relative overflow-hidden rounded-lg">
+              <Image
+                src="/images/hero.webp"
+                alt="A person and a robot, each reaching out an offered hand toward the other"
+                width={1200}
+                height={921}
+                className="h-auto w-full"
+                priority
+              />
+            </div>
           </div>
-        </div>
+          <figcaption className="mt-9 text-center font-sans text-sm text-muted">Illustration by Yan Li</figcaption>
+        </figure>
       </section>
 
       {/* Problem */}
@@ -66,19 +69,24 @@ export default function Home() {
         <h2 className="mt-2 max-w-2xl text-3xl font-semibold">A future you can&apos;t argue with doesn&apos;t move anything</h2>
         <p className="mt-4 max-w-2xl text-ink-soft">
           Most AI foresight — trend reports, scenario decks, board memos — describes what might happen at a level no
-          one can act on. &ldquo;AI companions may affect how children form attachments&rdquo; is a sentence everyone
-          nods at and no one can contest, fork, or hold a team to. The studio&apos;s bet: dialogue toward prosocial
-          goals needs friction at the level of a clause, a chat log, a form field — not a scenario.
+          one can act on. Our vision is that dialogue toward prosocial goals needs to make frictions visible and engage
+          with them.
         </p>
+        <p className="mt-4 max-w-2xl text-ink-soft">
+          Our mission is to foster the development of design fiction artifacts that:
+        </p>
+        <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 text-ink-soft marker:text-friction">
+          <li>Aid the evaluation and mitigation of AI risks</li>
+          <li>Foster appropriate reliance on AI-generated outputs</li>
+          <li>Encourage reflection and finding common ground</li>
+        </ul>
         <p className="mt-10 text-sm font-medium text-muted">
-          Twelve years of how AI&apos;s future has been imagined in public — a book, essays, government reports, a
-          paper, a video — placed on the actual day each appeared. Hover a dot. Each is a forecast; none was built to
-          be argued with.
+          Twelve years of how AI&apos;s future has been imagined in public through books, essays, government reports, papers, etc. Hover over the dots to explore a set of scenarios.
         </p>
         <ScenarioTimeline />
         <p className="mt-3 max-w-2xl font-medium">
-          That&apos;s the difference the studio is built around: not a forecast you nod at, but an artifact someone
-          has to answer to.
+          That&apos;s the difference the studio is built around: not a forecast to read, but an artifact to
+          engage with.
         </p>
       </section>
 

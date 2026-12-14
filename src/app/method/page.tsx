@@ -37,7 +37,7 @@ const RESOURCES = [
 
 const PRINCIPLES = [
   {
-    title: "Friction as a design material",
+    title: "",
     source: "Speculative Friction",
     body: "Seamless products hide the moments where people should pause, question or refuse. The studio puts those moments on the page and asks people to dwell on them.",
   },
@@ -66,9 +66,9 @@ const PRINCIPLES = [
 export default function MethodPage() {
   return (
     <>
-      <PageHeader eyebrow="Research" title="Fiction that feeds back into real decisions">
-        A design fiction artifact is a thing from a possible future, made so we can question the present. The studio turns
-        that practice into a loop that ends in a product decision, a policy draft or a lesson.
+      <PageHeader title="Friction is an active research area in AI safety and interface design">
+        What is friction? In a new paper characterizing the emerging frictional AI field based on the last decade of human-AI interaction research, we find that friction is a viable design strategy to foster users’ cognitive engagement, learning, and critical AI literacy. Beyond the interaction layer, I define friction as the technical, organizational, or institutional resistance built into or encountered across an AI system lifecycle. When accidental, it can impede adoption; when well-designed, frictional interventions can reduce the risks of overreliance on AI and foster prosocial outcomes like critical thinking and shared understanding. “Friction for us has to do with obstacles,” says Hayagreeva Rao, a professor of organizational behavior at Stanford Graduate School of Business. 
+
       </PageHeader>
       <section className="mx-auto max-w-6xl px-5 pt-6">
         <h2 className="text-3xl font-semibold">Research and resources</h2>
@@ -90,26 +90,6 @@ export default function MethodPage() {
             </li>
           ))}
         </ul>
-      </section>
-      <section className="mx-auto max-w-6xl px-5 pt-16">
-        <h2 className="text-3xl font-semibold">Principles</h2>
-        <div className="mt-6 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
-          {PRINCIPLES.map((p) => (
-            <div key={p.title} className="bg-card p-6 md:last:col-span-2">
-              <p className="eyebrow">{p.source}</p>
-              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 text-[15px] text-ink-soft">{p.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-14 max-w-2xl">
-          <h2 className="text-2xl font-semibold">From fiction to pilot</h2>
-          <p className="mt-3 text-ink-soft">
-            Terms-we-Serve-with began as a speculative agreement and became a pilot with Kwanele (now GRIT). The studio is
-            built so that path is the normal one: a co-designed fork can become the real document.
-          </p>
-          <Link href="/studio/new/" className="btn-primary mt-6">Start an artifact</Link>
-        </div>
       </section>
     </>
   );

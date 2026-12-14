@@ -33,13 +33,13 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-rule">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          {SITE.name} builds on{" "}
+          The Studio builds on{" "}
           <a href={SITE.parent.url} className="underline decoration-rule underline-offset-4 hover:text-ink">
-            {SITE.parent.name}
+            the Speculative Friction in AI
           </a>
-          : friction as a design material.
+          {" "}community and collaborative projects
         </p>
-        <p>{SITE.domain} · MVP</p>
+        <p>{SITE.domain} · Bogdana Rakova</p>
       </div>
     </footer>
   );
