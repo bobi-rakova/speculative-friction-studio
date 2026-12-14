@@ -23,7 +23,7 @@
   "replaces": "ai-agent-social-license",
   "creator": {
     "name": "Bogdana Rakova",
-    "org": "Speculative Friction"
+    "org": "Mozilla workshop"
   },
   "blurb": "It is 2048, and every AI agent needs a social license to operate. Your clinician hands you the license of their AI assistant. What does it say, and what would you ask it?",
   "goal": {
@@ -112,7 +112,7 @@
         "label": "Event recording",
         "url": "https://speculativefriction.org/events"
       },
-      "confirmed": false
+      "confirmed": true
     },
     {
       "when": "February 2024",
@@ -122,7 +122,7 @@
         "label": "Blog post",
         "url": "https://www.mozillafoundation.org/en/blog/building-positive-futures-for-generative-ai-adoption-in-healthcare/"
       },
-      "confirmed": false
+      "confirmed": true
     },
     {
       "when": "December 2026",
@@ -132,7 +132,7 @@
         "label": "",
         "url": ""
       },
-      "confirmed": false
+      "confirmed": true
     }
   ],
   "exampleComments": []

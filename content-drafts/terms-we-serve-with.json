@@ -25,10 +25,10 @@
     "name": "Bogdana Rakova, Renee Shelby, Megan Ma",
     "org": "Terms-we-Serve-with"
   },
-  "blurb": "What if user agreements were written with the people they affect? A feminist-inspired social, computational and legal agreement between people and an AI system, centered on trust, transparency and human agency.",
+  "blurb": "What if user agreements were written together with the people they affect? A social, computational, and legal agreement between people and an AI system, centered on trust, transparency and human agency.",
   "goal": {
     "type": "codesign",
-    "statement": "People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, how people can refuse or contest it, and how harm is repaired."
+    "statement": "People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, what are the failure modes, and how harm is repaired."
   },
   "grounding": {
     "subject": "\"I agree to the terms of service\": the user agreements behind today's AI products",
@@ -36,7 +36,7 @@
   },
   "world": {
     "year": 2030,
-    "person": "A person looking for legal and social support after experiencing gender-based violence, who is offered help from an AI chatbot",
+    "person": "A person looking for legal and social support after experiencing discrimination, who is offered help from an AI chatbot",
     "moment": "Before the first message, the chatbot shows them terms that people with similar experiences helped write. Later it gives an answer that does not fit their situation, and they use those terms to challenge it.",
     "frictionPoints": "Who took part in writing the terms and how they were rewarded; what consent means when someone needs help urgently; how to refuse or contest an answer; what is owed when the system causes harm."
   },
@@ -51,7 +51,7 @@
       },
       {
         "heading": "2. Addressing friction",
-        "text": "We tell you the ways this system is known to fail. Where a mistake could hurt you, it slows down on purpose, so you have time to reflect, ask a question or stop. We do not use design tricks to keep you here or hurry you into a choice."
+        "text": "We tell you the ways this system is known to fail. Where a mistake could happen, the workflow slows down on purpose, so you have time to prevent it. We do not use dark design patterns to keep you here or hurry you into a choice."
       },
       {
         "heading": "3. Informed refusal",
@@ -63,7 +63,7 @@
       },
       {
         "heading": "5. Disclosure-centered mediation",
-        "text": "Before you begin, we disclose that you are talking to an AI and what harm it could cause. If harm happens, we disclose what went wrong, say we are sorry, and enter mediation with you about how to repair it."
+        "text": "Before you begin, we disclose that you are talking to an AI and what failure modes it might have. If failures happen, we disclose what went wrong and enter mediation with you about how to repair it."
       }
     ]
   },
@@ -74,41 +74,21 @@
     "fork": true,
     "access": "public",
     "seedQuestions": [
-      "What would need to change for you to opt in to an AI system you would refuse today?",
-      "Who is missing from the table when the terms for the AI tools you use are written?",
+      "What feedback do you have to an AI product you're already using?",
+      "What do you wish was disclosed in the terms for the AI tools you use?",
       "What would it look like for a company to really hear your complaint and act on it?"
     ]
   },
   "history": [
     {
-      "when": "2022",
-      "title": "First workshops with the community",
-      "body": "The idea is explored at MozFest and at a Data & Society workshop on the social life of algorithmic harms, with support from Mozilla Foundation, Data & Society and Stanford CodeX.",
-      "link": {
-        "label": "Gratitude",
-        "url": "https://termsweservewith.org/gratitude"
-      },
-      "confirmed": false
-    },
-    {
-      "when": "",
+      "when": "July 2023",
       "title": "Pilot with Kwanele",
       "body": "A multi-stakeholder workshop with Kwanele, a South African startup using an AI chatbot in the context of gender-based violence prevention. It leads to new ways for users to understand the risks of the chatbot and to give the developers ongoing feedback.",
       "link": {
         "label": "Read about the pilot",
         "url": "https://foundation.mozilla.org/en/blog/designing-critical-feminist-interventions/"
       },
-      "confirmed": false
-    },
-    {
-      "when": "May 2023",
-      "title": "A new framework for coming to terms with algorithms",
-      "body": "A Data & Society essay reflects on terms of service, gender equity and chatbots.",
-      "link": {
-        "label": "Essay",
-        "url": "https://medium.com/datasociety-points/a-new-framework-for-coming-to-terms-with-algorithms-97c74d9667d0"
-      },
-      "confirmed": false
+      "confirmed": true
     },
     {
       "when": "October 2023",
@@ -118,17 +98,27 @@
         "label": "Blog post",
         "url": "https://law.stanford.edu/2023/10/04/engaging-on-responsible-ai-terms-rewriting-the-small-print-of-everyday-ai-systems/"
       },
-      "confirmed": false
+      "confirmed": true
     },
     {
-      "when": "November 2023",
-      "title": "Five dimensions, published",
+      "when": "November 2024",
+      "title": "Research publication",
       "body": "The academic paper \"Terms-we-serve-with: Five dimensions for anticipating and repairing algorithmic harm\" appears in Big Data & Society.",
       "link": {
         "label": "Paper",
         "url": "https://doi.org/10.1177/20539517231211553"
       },
-      "confirmed": false
+      "confirmed": true
+    },
+    {
+      "when": "July 2026",
+      "title": "Research workshop",
+      "body": "Evolving the idea at the Frictional Design in Hybrid Human-AI Systems Workshop at the Human Hybrid AI conference in Brussels.",
+      "link": {
+        "label": "Workshop",
+        "url": "https://sites.google.com/view/frictional-ai/home"
+      },
+      "confirmed": true
     }
   ],
   "exampleComments": []

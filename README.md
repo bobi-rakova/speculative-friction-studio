@@ -29,14 +29,10 @@ comments. Until there are moderation tools, remove abusive ones in the Supabase 
 
 ## Before it goes live
 
-1. **Check the two histories.** speculativefriction.org/designfictions couldn't be read when these were written.
-   Each entry marked `needsReview: true` in `src/content/design-fictions.ts` needs checking against that page: fill in
-   dates, fix any wording, then remove the flag. While any flag remains, the page says "This history is being confirmed".
-   The five Terms-we-Serve-with passages and the TwSw paper link also need a check.
-2. **Email sending.** Supabase's built-in email is for testing only and sends a few messages an hour. Connect an email
+1. **Email sending.** Supabase's built-in email is for testing only and sends a few messages an hour. Connect an email
    provider in the Supabase dashboard, or most creators won't receive their sign-in link.
-3. **Register speculativefriction.tech** and point it at the host (see below).
-4. **Moderation**, before or soon after the library takes public contributions from strangers.
+2. **Register speculativefriction.tech** and point it at the host (see below).
+3. **Moderation**, before or soon after the library takes public contributions from strangers.
 
 ## Accounts and storage
 
