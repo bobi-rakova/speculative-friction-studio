@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "featured-sql": "node scripts/featured-sql.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -2,26 +2,37 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loading, NotFound } from "@/components/ui";
+import { MembersOnly } from "@/components/sign-in";
+import { Loading, Problem } from "@/components/ui";
 import { createFork } from "@/lib/store";
 
 function Fork() {
   const router = useRouter();
   const from = useSearchParams().get("from") ?? "";
   const done = useRef(false);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (done.current) return;
     done.current = true;
-    const f = createFork(from);
-    if (f) router.replace(`/studio/edit/?id=${f.id}&step=make`);
-    else setFailed(true);
+    createFork(from).then(
+      (id) => router.replace(`/studio/edit/?id=${id}&step=make`),
+      (e: Error) => setError(e.message),
+    );
   }, [from, router]);
 
-  return failed ? <NotFound /> : <Loading />;
+  return error ? <Problem message={error} /> : <Loading />;
+}
+
+function Gate() {
+  const from = useSearchParams().get("from") ?? "";
+  return (
+    <MembersOnly title="Sign in to make your own version" next={`/studio/fork/?from=${encodeURIComponent(from)}`}>
+      <Fork />
+    </MembersOnly>
+  );
 }
 
 export default function Page() {
-  return <Suspense fallback={<Loading />}><Fork /></Suspense>;
+  return <Suspense fallback={<Loading />}><Gate /></Suspense>;
 }

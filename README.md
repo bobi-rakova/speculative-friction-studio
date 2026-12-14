@@ -22,10 +22,10 @@ edited or deleted from the studio. Below them, creators' artifacts published wit
 then react to, annotate, contest or fork any passage. Contested passages are visible to everyone.
 
 **Forks stay linked to the original creator's goal.** A fork copies the artifact, keeps the original's goal locked
-(enforced in `store.ts`, not just hidden in the UI), and links back. Published forks are listed on the original's page.
+(enforced in the database, not just hidden in the UI), and links back. Published forks are listed on the original's page.
 
-**No moderation yet.** Annotations publish immediately. `addAnnotation` in `src/lib/store.ts` is where the
-moderation layer will go.
+**No moderation yet.** Annotations publish immediately. Creators can't remove other people's
+comments. Until there are moderation tools, remove abusive ones in the Supabase dashboard (Table Editor, `comments`).
 
 ## Before it goes live
 
@@ -33,15 +33,24 @@ moderation layer will go.
    Each entry marked `needsReview: true` in `src/content/design-fictions.ts` needs checking against that page: fill in
    dates, fix any wording, then remove the flag. While any flag remains, the page says "This history is being confirmed".
    The five Terms-we-Serve-with passages and the TwSw paper link also need a check.
-2. **Shared storage.** Everything is saved in the visitor's browser (`localStorage`). The two featured artifacts
-   work for everyone, but:
-   - annotations on them are visible only to the person who wrote them;
-   - artifacts other people publish to the library appear only in their own browser.
-
-   To make the library truly public, add a backend (accounts plus a database, for example Supabase) behind
-   `src/lib/store.ts`. That's the only module that touches storage.
+2. **Email sending.** Supabase's built-in email is for testing only and sends a few messages an hour. Connect an email
+   provider in the Supabase dashboard, or most creators won't receive their sign-in link.
 3. **Register speculativefriction.tech** and point it at the host (see below).
 4. **Moderation**, before or soon after the library takes public contributions from strangers.
+
+## Accounts and storage
+
+Artifacts, comments, reactions and forks are stored in [Supabase](https://supabase.com). Creators sign in with an email
+link. Visitors can comment as guests if "Allow anonymous sign-ins" is on in Supabase; otherwise they're asked to sign in.
+
+- `supabase/migrations/` creates the tables and the access rules. The rules are what protect people's work: the key in
+  `src/lib/supabase.ts` is public by design. Never add a secret or `service_role` key to this repo.
+- `supabase/featured.sql` adds the two featured artifacts so people can comment on and fork them. After changing
+  `src/content/design-fictions.ts`, run `npm run featured-sql` and run the new file in the SQL Editor. Keep the ids of
+  passages you only reword, or their comments will no longer show.
+- Under Authentication, URL Configuration, list every address the site runs at (for example
+  `http://localhost:3000/**`), or sign-in links won't return to it.
+- To use another project, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_KEY`.
 
 ## Run it locally
 
@@ -86,6 +95,7 @@ src/
     library/              Public library (featured artifacts and community artifacts)
     method/               The method and its sources
     templates/            Template gallery
+    signin/               Where sign-in links land
     studio/               Dashboard, /new, /fork, /edit (seven-step creator flow)
     a/                    Participant page
   content/
@@ -93,9 +103,10 @@ src/
   components/             Artifact renderer, page chrome, shared UI
   lib/
     types.ts              Domain model
-    store.ts              Storage, forks, moderation hook. Swap for an API.
+    supabase.ts           Connection, sign-in, guests
+    store.ts              Everything that loads or saves
     readiness.ts          Per-step completeness and publish gating
-    templates.ts, seed.ts Starter templates; the Nightlight example (a fictional product)
+    templates.ts, seed.ts Starter templates; an editable example (a fictional product)
     site.ts               Name, domain, navigation
 ```
 

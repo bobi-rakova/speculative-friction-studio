@@ -76,7 +76,8 @@ export interface Milestone {
 }
 
 export interface ForkOf {
-  projectId: string;
+  /** Null if the original was deleted. */
+  projectId: string | null;
   title: string;
   creatorName: string;
 }
@@ -114,17 +115,18 @@ export interface Annotation {
   text: string;
   /** Display name, or "Anonymous". Participants are credited on the page. */
   author: string;
-  /** Stable per-browser id, so counts reflect people rather than posts. */
-  participantId: string;
   createdAt: string;
+  /** Written by the person looking at the page. */
+  mine: boolean;
 }
 
 export type ReactionKind = "clear" | "unclear" | "worried" | "hopeful";
 
-export interface Reaction {
-  id: string;
-  projectId: string;
+/** How many people gave one kind of reaction to one passage. */
+export interface ReactionTally {
   passageId: string;
   kind: ReactionKind;
-  participantId: string;
+  count: number;
+  /** True if the person looking at the page is one of them. */
+  mine: boolean;
 }

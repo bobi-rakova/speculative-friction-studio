@@ -17,13 +17,22 @@ export function Loading() {
   return <div className="mx-auto max-w-6xl px-5 py-24 text-center text-muted">Loading…</div>;
 }
 
+export function Problem({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  return (
+    <div className="mx-auto max-w-xl px-5 py-16 text-center" role="alert">
+      <p className="text-friction">{message}</p>
+      {onRetry && <button className="btn-secondary mt-4" onClick={onRetry}>Try again</button>}
+    </div>
+  );
+}
+
 export function NotFound({ what = "artifact" }: { what?: string }) {
   return (
     <div className="mx-auto max-w-xl px-5 py-24 text-center">
       <h1 className="text-3xl font-semibold">This {what} isn&apos;t here</h1>
       <p className="mt-3 text-ink-soft">
-        In this prototype, artifacts live in the browser that made them. Open the link in the same browser, or start a
-        new one.
+        It may have been deleted or unpublished, or the link may be incomplete. If it&apos;s yours, sign in from the
+        studio to find it.
       </p>
       <div className="mt-6 flex justify-center gap-3">
         <Link href="/studio/" className="btn-secondary">Go to the studio</Link>

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { ArtifactView } from "@/components/artifact-view";
-import { Loading, NotFound, StatusPill, Toggle } from "@/components/ui";
+import { MembersOnly } from "@/components/sign-in";
+import { Loading, NotFound, Problem, StatusPill, Toggle } from "@/components/ui";
 import { missing, readyToPublish, STEPS, type StepId } from "@/lib/readiness";
-import { isFeatured, switchTemplate, uid, updateProject, useHydrated } from "@/lib/store";
+import { isFeatured, uid, useEditor, withTemplate, type SaveState } from "@/lib/store";
 import { useSearchParams } from "next/navigation";
 import { TEMPLATES } from "@/lib/templates";
 import type { Project } from "@/lib/types";
-import { useProjectFromQuery } from "@/lib/use-project";
 
 type Patch = (p: Project) => Project;
 
@@ -17,31 +17,32 @@ type Patch = (p: Project) => Project;
 const ARTIFACT_STEPS: StepId[] = ["goal", "ground", "world", "make", "engage"];
 
 function Editor() {
-  const hydrated = useHydrated();
-  const { project } = useProjectFromQuery();
+  const id = useSearchParams().get("id") ?? "";
+  const { project, loading, loadError, notes, save: saveState, update, retry } = useEditor(id);
   const initial = useSearchParams().get("step") as StepId | null;
   const [step, setStep] = useState<StepId>(initial && STEPS.some((s) => s.id === initial) ? initial : "goal");
 
-  if (!hydrated) return <Loading />;
-  if (!project) return <NotFound />;
-  if (isFeatured(project.id)) {
+  if (isFeatured(id)) {
     return (
       <div className="mx-auto max-w-xl px-5 py-24 text-center">
         <h1 className="text-3xl font-semibold">Featured artifacts can&apos;t be edited</h1>
         <p className="mt-3 text-ink-soft">Fork it to make your own version. Your fork keeps its goal and links back to it.</p>
         <div className="mt-6 flex justify-center gap-3">
-          <Link href={`/a/?id=${project.id}`} className="btn-secondary">Open it</Link>
-          <Link href={`/studio/fork/?from=${project.id}`} className="btn-primary">Fork it</Link>
+          <Link href={`/a/?id=${id}`} className="btn-secondary">Open it</Link>
+          <Link href={`/studio/fork/?from=${id}`} className="btn-primary">Fork it</Link>
         </div>
       </div>
     );
   }
+  if (loading) return <Loading />;
+  if (loadError) return <Problem message={loadError} />;
+  if (!project) return <NotFound />;
 
   const m = missing(project);
   const idx = STEPS.findIndex((s) => s.id === step);
 
   const save = (patch: Patch) =>
-    updateProject(project.id, (p) => {
+    update((p) => {
       const next = patch(p);
       if (ARTIFACT_STEPS.includes(step) && next.review.approvedAt) {
         next.review = { ...next.review, approvedAt: null };
@@ -58,6 +59,7 @@ function Editor() {
           <StatusPill status={project.status} />
           <Link href="/studio/" className="text-sm text-muted hover:text-ink">All artifacts</Link>
         </div>
+        <SaveNote save={saveState} onRetry={retry} />
         <ol className="space-y-1">
           {STEPS.map((s, i) => {
             const done = m[s.id].length === 0;
@@ -91,10 +93,10 @@ function Editor() {
           {step === "goal" && <GoalStep p={project} save={save} />}
           {step === "ground" && <GroundStep p={project} save={save} />}
           {step === "world" && <WorldStep p={project} save={save} />}
-          {step === "make" && <MakeStep p={project} save={save} />}
+          {step === "make" && <MakeStep p={project} save={save} notes={notes} />}
           {step === "engage" && <EngageStep p={project} save={save} />}
-          {step === "review" && <ReviewStep p={project} />}
-          {step === "publish" && <PublishStep p={project} />}
+          {step === "review" && <ReviewStep p={project} save={update} />}
+          {step === "publish" && <PublishStep p={project} save={update} saveState={saveState} />}
         </div>
 
         {m[step].length > 0 && step !== "publish" && (
@@ -114,6 +116,18 @@ function Editor() {
   );
 }
 
+function SaveNote({ save, onRetry }: { save: SaveState; onRetry: () => void }) {
+  if (save.status === "error") {
+    return (
+      <div className="mb-4 rounded-lg bg-friction-soft p-3 text-sm text-friction" role="alert">
+        <strong>Not saved.</strong> {save.error}{" "}
+        <button className="underline" onClick={onRetry}>Try again</button>
+      </div>
+    );
+  }
+  return <p className="mb-3 px-3 text-xs text-muted" role="status">{save.status === "saving" ? "Saving…" : "Saved"}</p>;
+}
+
 // ---------- Steps ----------
 
 interface StepProps { p: Project; save: (patch: Patch) => void }
@@ -126,7 +140,7 @@ function GoalStep({ p, save }: StepProps) {
           <p className="eyebrow">Goal from the original · locked</p>
           <p className="mt-2 font-display text-xl leading-snug">{p.goal.statement}</p>
           <p className="hint mt-3">
-            This is a fork of <Link className="underline" href={`/a/?id=${p.forkOf.projectId}`}>{p.forkOf.title}</Link> by{" "}
+            This is a fork of {p.forkOf.projectId ? <Link className="underline" href={`/a/?id=${p.forkOf.projectId}`}>{p.forkOf.title}</Link> : p.forkOf.title} by{" "}
             {p.forkOf.creatorName}. Forks stay linked to the original creator&apos;s goal, so every version answers the same question.
           </p>
         </div>
@@ -254,10 +268,15 @@ function WorldStep({ p, save }: StepProps) {
   );
 }
 
-function MakeStep({ p, save }: StepProps) {
+function MakeStep({ p, save, notes }: StepProps & { notes: Record<string, number> }) {
   const [preview, setPreview] = useState(false);
   const setPassage = (id: string, field: "heading" | "text", v: string) =>
     save((x) => ({ ...x, artifact: { ...x.artifact, passages: x.artifact.passages.map((ps) => (ps.id === id ? { ...ps, [field]: v } : ps)) } }));
+  const remove = (id: string) => {
+    const n = notes[id] ?? 0;
+    if (n && !confirm(`This passage has ${n} ${n === 1 ? "comment" : "comments"}. If you remove it, people won't be able to read ${n === 1 ? "it" : "them"} any more. Remove it?`)) return;
+    save((x) => ({ ...x, artifact: { ...x.artifact, passages: x.artifact.passages.filter((q) => q.id !== id) } }));
+  };
   const move = (i: number, d: -1 | 1) =>
     save((x) => {
       const ps = [...x.artifact.passages];
@@ -273,7 +292,7 @@ function MakeStep({ p, save }: StepProps) {
         <span className="label">Template</span>
         <div className="grid gap-3 sm:grid-cols-3">
           {TEMPLATES.map((t) => (
-            <button key={t.id} onClick={() => switchTemplate(p.id, t.id)}
+            <button key={t.id} onClick={() => t.id !== p.artifact.templateId && save((x) => withTemplate(x, t.id))}
               className={`rounded-lg border p-4 text-left transition ${p.artifact.templateId === t.id ? "border-ink bg-card ring-2 ring-ink/10" : "border-rule bg-card hover:border-ink/40"}`}>
               <span className="block font-medium">{t.name}</span>
               <span className="hint block">{t.bestFor}</span>
@@ -319,7 +338,7 @@ function MakeStep({ p, save }: StepProps) {
                   <button className="btn-ghost !px-2" aria-label="Move up" onClick={() => move(i, -1)}>↑</button>
                   <button className="btn-ghost !px-2" aria-label="Move down" onClick={() => move(i, 1)}>↓</button>
                   <button className="btn-ghost !px-2 text-friction" aria-label="Remove passage"
-                    onClick={() => save((x) => ({ ...x, artifact: { ...x.artifact, passages: x.artifact.passages.filter((q) => q.id !== ps.id) } }))}>✕</button>
+                    onClick={() => remove(ps.id)}>✕</button>
                 </div>
                 <textarea aria-label="Passage text" rows={3} className="field mt-2" value={ps.text}
                   onChange={(e) => setPassage(ps.id, "text", e.target.value)} />
@@ -375,10 +394,10 @@ function EngageStep({ p, save }: StepProps) {
   );
 }
 
-function ReviewStep({ p }: { p: Project }) {
+function ReviewStep({ p, save }: StepProps) {
   const m = missing(p);
   const blockers = (["goal", "ground", "world", "make", "engage"] as StepId[]).flatMap((s) => m[s]);
-  const set = (patch: Partial<Project["review"]>) => updateProject(p.id, (x) => ({ ...x, review: { ...x.review, ...patch } }));
+  const set = (patch: Partial<Project["review"]>) => save((x) => ({ ...x, review: { ...x.review, ...patch } }));
   return (
     <div className="space-y-6">
       <p className="max-w-2xl text-ink-soft">
@@ -406,11 +425,11 @@ function ReviewStep({ p }: { p: Project }) {
       ) : (
         <div className="flex flex-wrap gap-3">
           <button className="btn-secondary" disabled={p.status === "in_review"}
-            onClick={() => updateProject(p.id, (x) => ({ ...x, status: x.status === "published" ? x.status : "in_review" }))}>
+            onClick={() => save((x) => ({ ...x, status: x.status === "published" ? x.status : "in_review" }))}>
             {p.status === "in_review" ? "Waiting for review" : "Mark as ready for review"}
           </button>
           <button className="btn-primary" disabled={!p.review.reviewer.trim() || blockers.length > 0}
-            onClick={() => updateProject(p.id, (x) => ({ ...x, review: { ...x.review, approvedAt: new Date().toISOString() } }))}>
+            onClick={() => save((x) => ({ ...x, review: { ...x.review, approvedAt: new Date().toISOString() } }))}>
             Record sign-off
           </button>
           {blockers.length > 0 && <p className="w-full text-sm text-muted">Finish the earlier steps before sign-off ({blockers.length} left).</p>}
@@ -420,7 +439,7 @@ function ReviewStep({ p }: { p: Project }) {
   );
 }
 
-function PublishStep({ p }: { p: Project }) {
+function PublishStep({ p, save, saveState }: StepProps & { saveState: SaveState }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/a/?id=${p.id}` : "";
   if (p.status === "published") {
@@ -434,10 +453,9 @@ function PublishStep({ p }: { p: Project }) {
           <input readOnly className="field font-mono text-sm" value={url} onFocus={(e) => e.currentTarget.select()} />
           <button className="btn-primary" onClick={() => { navigator.clipboard.writeText(url); setCopied(true); }}>{copied ? "Copied" : "Copy"}</button>
         </div>
-        <p className="hint">Prototype note: pages are stored in this browser, so the link works here only until a backend is added.</p>
         <div className="flex gap-3">
           <Link href={`/a/?id=${p.id}`} className="btn-secondary">Open the page</Link>
-          <button className="btn-ghost" onClick={() => updateProject(p.id, (x) => ({ ...x, status: "draft", publishedAt: null }))}>Unpublish</button>
+          <button className="btn-ghost" onClick={() => save((x) => ({ ...x, status: "draft", publishedAt: null }))}>Unpublish</button>
         </div>
       </div>
     );
@@ -453,14 +471,23 @@ function PublishStep({ p }: { p: Project }) {
           )))}
         </ul>
       )}
-      <button className="btn-primary" disabled={!ready}
-        onClick={() => updateProject(p.id, (x) => ({ ...x, status: "published", publishedAt: new Date().toISOString() }))}>
+      <button className="btn-primary" disabled={!ready || saveState.status === "error"}
+        onClick={() => save((x) => ({ ...x, status: "published", publishedAt: new Date().toISOString() }))}>
         {p.engagement.access === "public" ? "Publish to the public library" : "Publish as a private link"}
       </button>
     </div>
   );
 }
 
+function Gate() {
+  const query = useSearchParams().toString();
+  return (
+    <MembersOnly title="Sign in to edit your artifacts" next={`/studio/edit/?${query}`}>
+      <Editor />
+    </MembersOnly>
+  );
+}
+
 export default function Page() {
-  return <Suspense fallback={<Loading />}><Editor /></Suspense>;
+  return <Suspense fallback={<Loading />}><Gate /></Suspense>;
 }

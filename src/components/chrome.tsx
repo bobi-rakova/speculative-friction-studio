@@ -39,7 +39,7 @@ export function SiteFooter() {
           </a>
           : friction as a design material.
         </p>
-        <p>{SITE.domain} · MVP: your drafts stay in this browser</p>
+        <p>{SITE.domain} · MVP</p>
       </div>
     </footer>
   );

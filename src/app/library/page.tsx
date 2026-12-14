@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { ArtifactView } from "@/components/artifact-view";
 import { PageHeader } from "@/components/chrome";
-import { forksOf, useDB, useHydrated } from "@/lib/store";
+import { Problem } from "@/components/ui";
+import { FEATURED } from "@/content/design-fictions";
+import { useLibrary } from "@/lib/store";
 import { getTemplate } from "@/lib/templates";
 import type { Project } from "@/lib/types";
 
 export default function LibraryPage() {
-  const db = useDB();
-  const hydrated = useHydrated();
-  const featured = db.projects.filter((p) => p.featured);
-  const community = db.projects.filter((p) => !p.featured && p.status === "published" && p.engagement.access === "public");
+  const { data, error, loading, reload } = useLibrary();
+  const community = data?.community ?? [];
 
   return (
     <>
@@ -21,8 +21,8 @@ export default function LibraryPage() {
       </PageHeader>
 
       <section className="mx-auto max-w-6xl space-y-8 px-5">
-        {featured.map((p) => (
-          <FeaturedCard key={p.id} p={p} notes={db.annotations.filter((a) => a.projectId === p.id).length} forks={forksOf(db, p.id).length} />
+        {FEATURED.map((p) => (
+          <FeaturedCard key={p.id} p={p} notes={data?.featured[p.id]?.notes ?? 0} forks={data?.featured[p.id]?.forks ?? 0} />
         ))}
       </section>
 
@@ -34,13 +34,13 @@ export default function LibraryPage() {
           </div>
           <Link href="/studio/new/" className="btn-primary">Make your own</Link>
         </div>
-        {!hydrated ? null : community.length === 0 ? (
+        {loading ? <p className="mt-6 text-muted">Loading…</p> : error ? <Problem message={error} onRetry={reload} /> : community.length === 0 ? (
           <div className="mt-6 rounded-lg border border-dashed border-rule p-10 text-center text-ink-soft">
             Nothing here yet. Fork one of the artifacts above, or start your own and publish it to the library.
           </div>
         ) : (
           <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {community.map((p) => (
+            {community.map(({ project: p }) => (
               <li key={p.id}>
                 <Link href={`/a/?id=${p.id}`} className="block h-full rounded-lg border border-rule bg-card p-5 transition hover:border-ink/40">
                   <p className="eyebrow">{getTemplate(p.artifact.templateId).name}{p.forkOf ? " · fork" : ""}</p>
@@ -53,9 +53,6 @@ export default function LibraryPage() {
             ))}
           </ul>
         )}
-        <p className="mt-4 text-sm text-muted">
-          Prototype note: until accounts and shared storage are added, artifacts published here are visible in the browser that made them.
-        </p>
       </section>
     </>
   );
