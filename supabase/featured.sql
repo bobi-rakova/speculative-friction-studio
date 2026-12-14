@@ -13,7 +13,7 @@ values (null, '7e540000-0000-4000-8000-000000000001',
   'Bogdana Rakova, Renee Shelby, Megan Ma',
   'Terms-we-Serve-with',
   'codesign',
-  'People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, what are the failure modes, and how harm is repaired.',
+  'People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, what its failure modes are, and how harm is repaired.',
   '"I agree to the terms of service": the user agreements behind today''s AI products',
   'https://termsweservewith.org/',
   2030,
@@ -28,7 +28,7 @@ values (null, '7e540000-0000-4000-8000-000000000001',
   true,
   true,
   true,
-  '["What feedback do you have to an AI product you''re already using?","What do you wish was disclosed in the terms for the AI tools you use?","What would it look like for a company to really hear your complaint and act on it?"]')
+  '["What feedback do you have for an AI product you''re already using?","What do you wish was disclosed in the terms for the AI tools you use?","What would it look like for a company to really hear your complaint and act on it?"]')
 on conflict (id) do update set
   slug = excluded.slug, featured = excluded.featured, status = excluded.status, access = excluded.access, published_at = excluded.published_at, creator_name = excluded.creator_name, creator_org = excluded.creator_org, goal_type = excluded.goal_type, goal_statement = excluded.goal_statement, subject = excluded.subject, source_url = excluded.source_url, world_year = excluded.world_year, world_person = excluded.world_person, world_moment = excluded.world_moment, friction_points = excluded.friction_points, template_id = excluded.template_id, title = excluded.title, frame = excluded.frame, passages = excluded.passages, allow_annotate = excluded.allow_annotate, allow_contest = excluded.allow_contest, allow_reactions = excluded.allow_reactions, allow_fork = excluded.allow_fork, seed_questions = excluded.seed_questions;
 

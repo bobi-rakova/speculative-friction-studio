@@ -274,7 +274,7 @@ function MakeStep({ p, save, notes }: StepProps & { notes: Record<string, number
     save((x) => ({ ...x, artifact: { ...x.artifact, passages: x.artifact.passages.map((ps) => (ps.id === id ? { ...ps, [field]: v } : ps)) } }));
   const remove = (id: string) => {
     const n = notes[id] ?? 0;
-    if (n && !confirm(`This passage has ${n} ${n === 1 ? "comment" : "comments"}. If you remove it, people won't be able to read ${n === 1 ? "it" : "them"} any more. Remove it?`)) return;
+    if (n && !confirm(`This passage has ${n} ${n === 1 ? "comment" : "comments"}. If you remove it, people won't be able to read ${n === 1 ? "it" : "them"} anymore. Remove it?`)) return;
     save((x) => ({ ...x, artifact: { ...x.artifact, passages: x.artifact.passages.filter((q) => q.id !== id) } }));
   };
   const move = (i: number, d: -1 | 1) =>

@@ -30,7 +30,7 @@ export const TERMS_WE_SERVE_WITH: Project = {
   blurb: "What if user agreements were written together with the people they affect? A social, computational, and legal agreement between people and an AI system, centered on trust, transparency and human agency.",
   goal: {
     type: "codesign",
-    statement: "People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, what are the failure modes, and how harm is repaired.",
+    statement: "People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, what its failure modes are, and how harm is repaired.",
   },
   grounding: {
     subject: "\"I agree to the terms of service\": the user agreements behind today's AI products",
@@ -81,7 +81,7 @@ export const TERMS_WE_SERVE_WITH: Project = {
     fork: true,
     access: "public",
     seedQuestions: [
-      "What feedback do you have to an AI product you're already using?",
+      "What feedback do you have for an AI product you're already using?",
       "What do you wish was disclosed in the terms for the AI tools you use?",
       "What would it look like for a company to really hear your complaint and act on it?",
     ],
@@ -117,7 +117,7 @@ export const TERMS_WE_SERVE_WITH: Project = {
     {
       when: "July 2026",
       title: "Research workshop",
-      body: "Evolving the idea at the Frictional Design in Hybrid Human-AI Systems Workshop at the Human Hybrid AI conference in Brussels.",
+      body: "Evolving the idea at the Frictional Design in Hybrid Human-AI Systems workshop at the Hybrid Human-Artificial Intelligence conference (HHAI 2026) in Brussels.",
       link: {
         label: "Workshop",
         url: "https://sites.google.com/view/frictional-ai/home",

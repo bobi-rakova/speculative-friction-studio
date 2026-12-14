@@ -164,7 +164,7 @@ export function ScenarioTimeline() {
         ))}
       </div>
 
-      <details className="mt-6">
+      {/* <details className="mt-6">
         <summary className="cursor-pointer text-sm font-medium text-muted hover:text-ink-soft">Read the list instead</summary>
         <ol className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AI_SCENARIOS.map((e, i) => {
@@ -198,7 +198,7 @@ export function ScenarioTimeline() {
             );
           })}
         </ol>
-      </details>
+      </details> */}
     </div>
   );
 }

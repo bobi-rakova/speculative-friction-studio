@@ -14,20 +14,17 @@ const LOOP = [
 const AUDIENCES = [
   {
     who: "Product teams",
-    status: "Now",
-    body: "Show users how your product works and where it fails, before it fails them. Leave with evidence of user consultation.",
+    body: "Show users how your product works and where it fails, before it fails them. Engage with third-party auditors. Leave with evidence of meaningful consultations.",
     icon: { src: "/images/icon-lightbulb.png", width: 78, height: 113 },
   },
   {
-    who: "Researchers and policymakers",
-    status: "Next",
-    body: "Open a policy question to clinicians, patients, vendors. Leave with a citable map of positions and forks.",
+    who: "Researchers & policymakers",
+    body: "Open a policy question to researchers, domain experts, vendors, and impacted communities. Leave with a structured map of positions and challenges.",
     icon: { src: "/images/icon-magnifier.png", width: 85, height: 112 },
   },
   {
     who: "Educators",
-    status: "Next",
-    body: "Teach AI literacy by making. Students build and contest each other's terms of service.",
+    body: "Teach AI literacy at the intersection of AI, data, and society through building engaging design fiction artifacts that challenge the status quo.",
     icon: { src: "/images/icon-okhand.png", width: 84, height: 108 },
   },
 ];
@@ -38,7 +35,7 @@ export default function Home() {
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-14 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className="eyebrow mb-4">Design fiction studio</p>
+          <p className="eyebrow mb-4"></p>
           <h1 className="text-5xl font-semibold leading-[1.05] sm:text-6xl">
             Artifacts from possible futures, <span className="italic text-friction">so we can question the present.</span>
           </h1>
@@ -65,7 +62,7 @@ export default function Home() {
 
       {/* Problem */}
       <section className="mx-auto max-w-6xl px-5 pb-16">
-        <p className="eyebrow">The problem</p>
+        <p className="eyebrow"></p>
         <h2 className="mt-2 max-w-2xl text-3xl font-semibold">A future you can&apos;t argue with doesn&apos;t move anything</h2>
         <p className="mt-4 max-w-2xl text-ink-soft">
           Most AI foresight — trend reports, scenario decks, board memos — describes what might happen at a level no
@@ -106,10 +103,10 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">From the library</p>
-            <h2 className="mt-2 text-3xl font-semibold">Where Speculative Friction started</h2>
+            <p className="eyebrow"></p>
+            <h2 className="mt-2 text-3xl font-semibold">Explore the Library</h2>
           </div>
-          <Link href="/library/" className="btn-ghost">See the library →</Link>
+          <Link href="/library/" className="btn-ghost">To the library →</Link>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {FEATURED.map((p) => (
@@ -130,12 +127,7 @@ export default function Home() {
           {AUDIENCES.map((a) => (
             <div key={a.who} className="rounded-lg border border-rule bg-card p-6">
               <Image src={a.icon.src} alt="" width={a.icon.width} height={a.icon.height} className="h-12 w-auto" />
-              <div className="mt-4 flex items-center justify-between">
-                <h3 className="text-xl font-semibold">{a.who}</h3>
-                <span className={`font-sans rounded-full px-2.5 py-0.5 text-xs font-medium ${a.status === "Now" ? "bg-brand text-white" : "bg-paper-deep text-muted"}`}>
-                  {a.status}
-                </span>
-              </div>
+              <h3 className="mt-4 text-xl font-semibold">{a.who}</h3>
               <p className="mt-3 text-[15px] text-ink-soft">{a.body}</p>
             </div>
           ))}
@@ -146,13 +138,13 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5">
         <div className="grid gap-8 rounded-xl bg-ink p-10 text-paper md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="eyebrow !text-paper/60">The method</p>
+            
             <p className="mt-3 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">
-              Friction is a design material. Contestability is a commitment. Futures are plural, specific, and at least one of them is hopeful.
+              Well-designed, frictional interventions can reduce the risks of overreliance on AI and foster prosocial outcomes like critical thinking and child safety. Let's expand our collective imagination about what that looks like through design fiction.
             </p>
           </div>
           <Link href="/method/" className="inline-flex items-center justify-center rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:bg-paper-deep">
-            Read the method
+            Read our research
           </Link>
         </div>
       </section>
