@@ -1,8 +1,7 @@
 # Builds the static site and publishes it to GitHub Pages on every push to main.
 # Settings → Pages → Source: "GitHub Actions".
-# Without a custom domain the site is served at https://<user>.github.io/<repo>/, so the
-# build uses that sub-path. Once speculativefriction.tech points here, set the repository
-# variable CUSTOM_DOMAIN=true (Settings → Secrets and variables → Actions → Variables).
+# The site is served from the root of https://speculativefriction.tech. To serve it from a
+# sub-path instead (https://<user>.github.io/<repo>/), set NEXT_PUBLIC_BASE_PATH=/<repo> on the build.
 name: Deploy to GitHub Pages
 
 on:
@@ -30,8 +29,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.CUSTOM_DOMAIN == 'true' && '' || format('/{0}', github.event.repository.name) }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

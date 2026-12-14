@@ -31,8 +31,7 @@ comments. Until there are moderation tools, remove abusive ones in the Supabase 
 
 1. **Email sending.** Supabase's built-in email is for testing only and sends a few messages an hour. Connect an email
    provider in the Supabase dashboard, or most creators won't receive their sign-in link.
-2. **Register speculativefriction.tech** and point it at the host (see below).
-3. **Moderation**, before or soon after the library takes public contributions from strangers.
+2. **Moderation**, before or soon after the library takes public contributions from strangers.
 
 ## Accounts and storage
 
@@ -69,12 +68,10 @@ python3 -m http.server -d out 3000
 **GitHub Pages:** `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
 
 1. In the repo, go to Settings → Pages → Source and choose "GitHub Actions".
-2. Until the domain exists, the site is served at `https://<user>.github.io/<repo>/`. The workflow sets the sub-path
-   automatically.
-3. Once speculativefriction.tech is registered:
-   - add it under Settings → Pages → Custom domain;
-   - point its DNS at GitHub Pages;
-   - set the repository variable `CUSTOM_DOMAIN=true`.
+2. On the same page, set the custom domain to speculativefriction.tech and tick "Enforce HTTPS". Its DNS (managed in
+   Squarespace) points at GitHub Pages.
+
+The build assumes the site sits at the root of its domain. To serve it from a sub-path, set `NEXT_PUBLIC_BASE_PATH`.
 
 Vercel or Netlify also work with no configuration: build with `npm run build` and publish `out/`.
 
