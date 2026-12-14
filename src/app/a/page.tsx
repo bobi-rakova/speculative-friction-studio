@@ -24,7 +24,7 @@ const NAME_KEY = "friction-studio:display-name";
 function ParticipantPage() {
   const hydrated = useHydrated();
   const { project, annotations, reactions, db } = useProjectFromQuery();
-  // ?passage= deep-links from the summary straight to a passage's notes
+  // ?passage= deep-links straight to a passage's notes
   const linked = useSearchParams().get("passage");
   const [activeId, setActiveId] = useState<string | null>(linked);
 
@@ -196,7 +196,7 @@ function PassagePanel({
             ))}
           </div>
           <textarea rows={3} className="field text-sm" placeholder={KIND_META[kind].prompt} value={text} onChange={(e) => setText(e.target.value)} />
-          {kind === "contest" && <p className="hint !mt-0">Contested passages are visible to everyone and lead the team&apos;s summary.</p>}
+          {kind === "contest" && <p className="hint !mt-0">Contested passages are visible to everyone.</p>}
           <div className="flex gap-2">
             <input className="field !py-1.5 text-sm" placeholder="Your name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
             <button className="btn-primary shrink-0" disabled={!text.trim()}>Post</button>

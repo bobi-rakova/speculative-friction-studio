@@ -95,7 +95,7 @@ function dotSize(v: number | null): number {
  */
 export function ScenarioTimeline() {
   return (
-    <div className="mt-6">
+    <div className="font-sans mt-6">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-ink" aria-hidden /> Confirmed date

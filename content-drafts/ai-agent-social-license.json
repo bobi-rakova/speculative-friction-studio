@@ -1,0 +1,139 @@
+{
+  "_guide": {
+    "how to use": "Copy this file once per artifact and fill in the empty values. Leave this _guide block as it is; it will be ignored. Anything you don't know yet can stay empty.",
+    "replaces": "REQUIRED. Which current artifact this one replaces: companion-license, terms-we-serve-with, or ai-agent-social-license.",
+    "creator": "REQUIRED: name, org, or both. Shown as the byline. For several people, separate names with commas.",
+    "blurb": "REQUIRED for the two Library artifacts. One or two sentences, shown on the home page and in the Library.",
+    "goal.type": "REQUIRED. One of: educate, debate, codesign.",
+    "goal.statement": "REQUIRED. One full sentence: who should come away knowing or deciding what.",
+    "grounding": "REQUIRED. The real, present-day thing the fiction is about, and a full link to it starting with https://",
+    "world.year": "REQUIRED. The year the fiction is set in, as a number without quotes, e.g. 2031. Replace the 0.",
+    "world.person": "REQUIRED. Who lives there: one specific person.",
+    "world.moment": "REQUIRED. The moment the product fails or surprises them.",
+    "world.frictionPoints": "Optional. Where someone should pause, question or refuse.",
+    "artifact.templateId": "REQUIRED. The visual style. One of: licence (terms or license; note the spelling), label (product label), incident (incident report).",
+    "artifact.title": "REQUIRED.",
+    "artifact.frame": "REQUIRED. The 'you are here' text readers see before the artifact, e.g. 'It is 2031. You have...'",
+    "artifact.passages": "REQUIRED. The clauses, label rows or report fields people comment on. Add or remove { } blocks as needed. Include numbers in the heading if you want them shown, e.g. '1. What it does'.",
+    "engagement": "true or false, without quotes, for each way people can respond. access is public (listed in the Library) or private_link.",
+    "engagement.seedQuestions": "REQUIRED: at least 1, ideally 2 or 3. Questions you want readers to answer.",
+    "history": "Optional, mainly for the two Library artifacts. How it was built, in the order to show it. 'when' is free text, e.g. 'Spring 2024'. Leave link label and url empty if there is none. Set confirmed to true once you have checked the entry. Use [] for no history.",
+    "exampleComments": "Optional, only for companion-license. Sample comments shown with it. passage is the passage's position, starting at 1. kind is one of: agree, question, affects_me, contest. Use [] for none."
+  },
+  "replaces": "ai-agent-social-license",
+  "creator": {
+    "name": "Bogdana Rakova",
+    "org": "Speculative Friction"
+  },
+  "blurb": "It is 2048, and every AI agent needs a social license to operate. Your clinician hands you the license of their AI assistant. What does it say, and what would you ask it?",
+  "goal": {
+    "type": "debate",
+    "statement": "Patients, clinicians and the people who build AI agents should debate what an AI agent must disclose, and who must vouch for it, before it is trusted in a clinic."
+  },
+  "grounding": {
+    "subject": "Generative AI tools that transcribe patient visits and draft clinical notes",
+    "sourceUrl": "https://www.mozillafoundation.org/en/blog/building-positive-futures-for-generative-ai-adoption-in-healthcare/"
+  },
+  "world": {
+    "year": 2048,
+    "person": "A patient having a medical checkup after four years in a hibernation chamber",
+    "moment": "In the clinician's office, the patient realizes the clinician is talking to an AI assistant. The clinician greets them and hands them the assistant's social license to operate.",
+    "frictionPoints": "Whether consent is a real option; being less candid because an AI is listening; whether saying no means worse care; who answers for a data breach or a mistake."
+  },
+  "artifact": {
+    "templateId": "label",
+    "title": "AI agent social license",
+    "frame": "The year is 2048. You've just been awakened from a hibernation chamber you entered four years ago. As part of your reentry into the world, you are given a medical checkup. As you walk into the clinician's office, you realize they have an AI assistant they are talking to. The clinician greets you and hands you the AI assistant's social license to operate.",
+    "passages": [
+      {
+        "heading": "Purpose",
+        "text": "Transcribes your conversation with your clinician and drafts the clinical note. It does not diagnose you or decide your treatment."
+      },
+      {
+        "heading": "Genealogy",
+        "text": "Who developed this agent, who owns it now, and every modification and audit since it was first built."
+      },
+      {
+        "heading": "Data provenance",
+        "text": "What data it was trained on, where that data came from, and whether it was verified for medical accuracy and for the country you are in."
+      },
+      {
+        "heading": "Your data",
+        "text": "What is recorded today, who can see it, whether it can be traced back to you, and what happens if there is a breach."
+      },
+      {
+        "heading": "Your consent",
+        "text": "Explained in clear language, with time for your questions. Consent is not given once: you are asked again when the agent, or how it uses your data, changes."
+      },
+      {
+        "heading": "Your right to say no",
+        "text": "You can decline the agent, or any decision it contributes to. You will be offered a meaningful alternative, not a lesser service."
+      },
+      {
+        "heading": "Humans in the loop",
+        "text": "Your clinician reads every note for accuracy and completeness, and adds the context the agent missed. This license tells you who else reviews its work."
+      },
+      {
+        "heading": "Known risks",
+        "text": "It can leave out important context or take your words out of context. A busy clinician may rely on it too much."
+      },
+      {
+        "heading": "Checks and balances",
+        "text": "Audited by an accredited authority and reviewed by independent third parties. Their findings are open to you."
+      },
+      {
+        "heading": "Who is responsible",
+        "text": "Names who answers for harm: the developer, the hospital and the clinician each have defined responsibilities."
+      },
+      {
+        "heading": "Ask this license",
+        "text": "This license is an independent ombudsman, not part of the agent. Ask it anything about the agent, or use it to report a concern in your own words."
+      }
+    ]
+  },
+  "engagement": {
+    "annotate": true,
+    "contest": true,
+    "reactions": true,
+    "fork": true,
+    "access": "public",
+    "seedQuestions": [
+      "What would you ask the AI agent's social license, and what answer would you hope for?",
+      "What policy, infrastructure or invention would allow you to trust the AI agent's social license?",
+      "How should the license ask for your consent, and what should happen if you say no?"
+    ]
+  },
+  "history": [
+    {
+      "when": "January 2024",
+      "title": "Panel and speculative design workshop",
+      "body": "An online event explores a world where every AI agent must have a social license to operate. 79 participants imagine using one when an AI agent joins a conversation between a patient and a clinician.",
+      "link": {
+        "label": "Event recording",
+        "url": "https://speculativefriction.org/events"
+      },
+      "confirmed": false
+    },
+    {
+      "when": "February 2024",
+      "title": "Building positive futures for generative AI in healthcare",
+      "body": "The findings are published with insights from interviews with clinicians piloting AI tools. Three themes emerge: consent infrastructure, the agency of patients and clinicians, and trust through checks and balances.",
+      "link": {
+        "label": "Blog post",
+        "url": "https://www.mozillafoundation.org/en/blog/building-positive-futures-for-generative-ai-adoption-in-healthcare/"
+      },
+      "confirmed": false
+    },
+    {
+      "when": "December 2026",
+      "title": "License claims on the Accountable Agents Framework",
+      "body": "The license is rebuilt as signed claims that an agent carries and a counterparty can require, binding it cryptographically to the specific agent in the room.",
+      "link": {
+        "label": "",
+        "url": ""
+      },
+      "confirmed": false
+    }
+  ],
+  "exampleComments": []
+}

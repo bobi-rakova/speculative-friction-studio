@@ -1,22 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArtifactView } from "@/components/artifact-view";
 import { ScenarioTimeline } from "@/components/scenario-timeline";
-import { FEATURED, TERMS_WE_SERVE_WITH } from "@/content/design-fictions";
+import { FEATURED } from "@/content/design-fictions";
 import { SITE } from "@/lib/site";
-
-const hero = TERMS_WE_SERVE_WITH;
 
 const LOOP = [
   { n: "01", title: "Set a goal", body: "One sentence: who should come away knowing or deciding what. Ground it in a real product page, bill or case." },
   { n: "02", title: "Build the artifact", body: "Worldbuild a moment a few years out, then make the thing from that future: a license, a label, an incident report." },
   { n: "03", title: "Invite friction", body: "People annotate, contest clauses and say how it would affect them. Disagreement is visible, not buried." },
-  { n: "04", title: "Bring it back", body: "A summary traced to every annotation goes back to the team: into the roadmap, the help docs, the audit file." },
+  { n: "04", title: "Bring it back", body: "Take what people said back to the team: into the roadmap, the help docs, the audit file." },
 ];
 
 const AUDIENCES = [
-  { who: "Product teams", status: "Now", body: "Show users how your product works and where it fails, before it fails them. Leave with evidence of user consultation." },
-  { who: "Researchers and policymakers", status: "Next", body: "Open a policy question to clinicians, patients, vendors. Leave with a citable map of positions and forks." },
-  { who: "Educators", status: "Next", body: "Teach AI literacy by making. Students build and contest each other's terms of service." },
+  {
+    who: "Product teams",
+    status: "Now",
+    body: "Show users how your product works and where it fails, before it fails them. Leave with evidence of user consultation.",
+    icon: { src: "/images/icon-lightbulb.png", width: 78, height: 113 },
+  },
+  {
+    who: "Researchers and policymakers",
+    status: "Next",
+    body: "Open a policy question to clinicians, patients, vendors. Leave with a citable map of positions and forks.",
+    icon: { src: "/images/icon-magnifier.png", width: 85, height: 112 },
+  },
+  {
+    who: "Educators",
+    status: "Next",
+    body: "Teach AI literacy by making. Students build and contest each other's terms of service.",
+    icon: { src: "/images/icon-okhand.png", width: 84, height: 108 },
+  },
 ];
 
 export default function Home() {
@@ -36,11 +49,16 @@ export default function Home() {
           </div>
         </div>
         <div className="relative">
-          <div className="absolute -inset-4 -rotate-2 rounded-lg bg-paper-deep" aria-hidden />
-          <div className="relative max-h-[520px] overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-            <Link href={`/a/?id=${hero.id}`} aria-label={`Open ${hero.artifact.title}`}>
-              <ArtifactView artifact={hero.artifact} decor={{ "twsw-3": { contested: 1, annotations: 2 } }} />
-            </Link>
+          <div className="absolute -inset-4 -rotate-2 rounded-lg bg-accent-soft" aria-hidden />
+          <div className="relative overflow-hidden rounded-lg">
+            <Image
+              src="/images/hero.webp"
+              alt="A person and a robot, each reaching out an offered hand toward the other"
+              width={1200}
+              height={921}
+              className="h-auto w-full"
+              priority
+            />
           </div>
         </div>
       </section>
@@ -71,7 +89,7 @@ export default function Home() {
       <section className="border-y border-rule bg-card/60">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-3xl font-semibold">How it works</h2>
-          <p className="mt-2 max-w-2xl text-ink-soft">A creator publishes once. Everyone engages with the same page, and their activity rolls up into one summary that changes something real.</p>
+          <p className="mt-2 max-w-2xl text-ink-soft">A creator publishes once. Everyone engages with the same page, and what they say can change something real.</p>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {LOOP.map((s) => (
               <li key={s.n} className="border-t-2 border-ink pt-4">
@@ -111,9 +129,10 @@ export default function Home() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {AUDIENCES.map((a) => (
             <div key={a.who} className="rounded-lg border border-rule bg-card p-6">
-              <div className="flex items-center justify-between">
+              <Image src={a.icon.src} alt="" width={a.icon.width} height={a.icon.height} className="h-12 w-auto" />
+              <div className="mt-4 flex items-center justify-between">
                 <h3 className="text-xl font-semibold">{a.who}</h3>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${a.status === "Now" ? "bg-ink text-paper" : "bg-paper-deep text-muted"}`}>
+                <span className={`font-sans rounded-full px-2.5 py-0.5 text-xs font-medium ${a.status === "Now" ? "bg-brand text-white" : "bg-paper-deep text-muted"}`}>
                   {a.status}
                 </span>
               </div>

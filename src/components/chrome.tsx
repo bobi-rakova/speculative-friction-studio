@@ -1,17 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NAV, SITE } from "@/lib/site";
 
 export function SiteHeader() {
   return (
     <header className="border-b border-rule bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/70 sticky top-0 z-30">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-        <Link href="/" className="flex items-center gap-2">
-          <Mark />
-          <span className="font-display text-lg font-semibold">{SITE.name}</span>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-5 py-2.5 sm:h-14 sm:flex-nowrap sm:py-0">
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image src="/images/logo.webp" alt="" width={28} height={28} className="shrink-0 rounded-md" priority />
+          <span className="font-sans text-lg font-semibold">
+            <span className="sm:hidden">{SITE.shortName}</span>
+            <span className="hidden sm:inline">{SITE.name}</span>
+          </span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
+        <nav className="font-sans flex items-center gap-0.5 text-sm sm:gap-1">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-full px-3 py-1.5 text-ink-soft hover:bg-paper-deep hover:text-ink">
+            <Link key={n.href} href={n.href} className="rounded-full px-2 py-1.5 text-ink-soft hover:bg-paper-deep hover:text-ink sm:px-3">
               {n.label}
             </Link>
           ))}
@@ -21,16 +25,6 @@ export function SiteHeader() {
         </nav>
       </div>
     </header>
-  );
-}
-
-/** Two offset strokes: the present, and a future rubbing against it. */
-export function Mark({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-      <rect x="3" y="5" width="13" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
-      <rect x="8" y="8" width="13" height="13" rx="2" fill="var(--color-friction)" opacity="0.9" />
-    </svg>
   );
 }
 

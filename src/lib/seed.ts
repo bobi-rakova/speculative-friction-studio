@@ -1,6 +1,6 @@
 import type { Annotation, Project, Reaction } from "./types";
 
-// Example data so the studio, participant page and summary are never empty.
+// Example data so the studio and participant page are never empty.
 // "Nightlight" is a fictional companion app; the artifact follows the example
 // in the user-journeys doc ("Your companion's license, 2031").
 

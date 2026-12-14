@@ -1,0 +1,135 @@
+{
+  "_guide": {
+    "how to use": "Copy this file once per artifact and fill in the empty values. Leave this _guide block as it is; it will be ignored. Anything you don't know yet can stay empty.",
+    "replaces": "REQUIRED. Which current artifact this one replaces: companion-license, terms-we-serve-with, or ai-agent-social-license.",
+    "creator": "REQUIRED: name, org, or both. Shown as the byline. For several people, separate names with commas.",
+    "blurb": "REQUIRED for the two Library artifacts. One or two sentences, shown on the home page and in the Library.",
+    "goal.type": "REQUIRED. One of: educate, debate, codesign.",
+    "goal.statement": "REQUIRED. One full sentence: who should come away knowing or deciding what.",
+    "grounding": "REQUIRED. The real, present-day thing the fiction is about, and a full link to it starting with https://",
+    "world.year": "REQUIRED. The year the fiction is set in, as a number without quotes, e.g. 2031. Replace the 0.",
+    "world.person": "REQUIRED. Who lives there: one specific person.",
+    "world.moment": "REQUIRED. The moment the product fails or surprises them.",
+    "world.frictionPoints": "Optional. Where someone should pause, question or refuse.",
+    "artifact.templateId": "REQUIRED. The visual style. One of: licence (terms or license; note the spelling), label (product label), incident (incident report).",
+    "artifact.title": "REQUIRED.",
+    "artifact.frame": "REQUIRED. The 'you are here' text readers see before the artifact, e.g. 'It is 2031. You have...'",
+    "artifact.passages": "REQUIRED. The clauses, label rows or report fields people comment on. Add or remove { } blocks as needed. Include numbers in the heading if you want them shown, e.g. '1. What it does'.",
+    "engagement": "true or false, without quotes, for each way people can respond. access is public (listed in the Library) or private_link.",
+    "engagement.seedQuestions": "REQUIRED: at least 1, ideally 2 or 3. Questions you want readers to answer.",
+    "history": "Optional, mainly for the two Library artifacts. How it was built, in the order to show it. 'when' is free text, e.g. 'Spring 2024'. Leave link label and url empty if there is none. Set confirmed to true once you have checked the entry. Use [] for no history.",
+    "exampleComments": "Optional, only for companion-license. Sample comments shown with it. passage is the passage's position, starting at 1. kind is one of: agree, question, affects_me, contest. Use [] for none."
+  },
+  "replaces": "terms-we-serve-with",
+  "creator": {
+    "name": "Bogdana Rakova, Renee Shelby, Megan Ma",
+    "org": "Terms-we-Serve-with"
+  },
+  "blurb": "What if user agreements were written with the people they affect? A feminist-inspired social, computational and legal agreement between people and an AI system, centered on trust, transparency and human agency.",
+  "goal": {
+    "type": "codesign",
+    "statement": "People affected by an AI system, and the teams who build it, should come away able to write its terms together: what it discloses, how people can refuse or contest it, and how harm is repaired."
+  },
+  "grounding": {
+    "subject": "\"I agree to the terms of service\": the user agreements behind today's AI products",
+    "sourceUrl": "https://termsweservewith.org/"
+  },
+  "world": {
+    "year": 2030,
+    "person": "A person looking for legal and social support after experiencing gender-based violence, who is offered help from an AI chatbot",
+    "moment": "Before the first message, the chatbot shows them terms that people with similar experiences helped write. Later it gives an answer that does not fit their situation, and they use those terms to challenge it.",
+    "frictionPoints": "Who took part in writing the terms and how they were rewarded; what consent means when someone needs help urgently; how to refuse or contest an answer; what is owed when the system causes harm."
+  },
+  "artifact": {
+    "templateId": "licence",
+    "title": "Terms-we-Serve-with",
+    "frame": "It is 2030. You are looking for support and an AI chatbot offers to help. Instead of a box that says \"I agree\", you are shown the terms it serves you with, written together with people who have been where you are.",
+    "passages": [
+      {
+        "heading": "1. Co-constitution",
+        "text": "These terms were drafted with the communities this system serves, and the people who took part were rewarded for their work. We name who was involved and who is still missing. If this system affects you, even if you never chose to use it, you can help write the next version."
+      },
+      {
+        "heading": "2. Addressing friction",
+        "text": "We tell you the ways this system is known to fail. Where a mistake could hurt you, it slows down on purpose, so you have time to reflect, ask a question or stop. We do not use design tricks to keep you here or hurry you into a choice."
+      },
+      {
+        "heading": "3. Informed refusal",
+        "text": "You can say no to all or part of this system, now or later. Agreeing once does not mean agreeing forever. If you opt out, we ask what would need to change for you to opt in, and we treat your answer as feedback we need to act on."
+      },
+      {
+        "heading": "4. Contestability and complaint",
+        "text": "You can disagree with, challenge or report anything about this system: an answer it gave, the data it uses, how it was trained or how it is retired. We treat complaints as testimony about what needs to change, and give you and your community open tools to check that your concern was addressed."
+      },
+      {
+        "heading": "5. Disclosure-centered mediation",
+        "text": "Before you begin, we disclose that you are talking to an AI and what harm it could cause. If harm happens, we disclose what went wrong, say we are sorry, and enter mediation with you about how to repair it."
+      }
+    ]
+  },
+  "engagement": {
+    "annotate": true,
+    "contest": true,
+    "reactions": true,
+    "fork": true,
+    "access": "public",
+    "seedQuestions": [
+      "What would need to change for you to opt in to an AI system you would refuse today?",
+      "Who is missing from the table when the terms for the AI tools you use are written?",
+      "What would it look like for a company to really hear your complaint and act on it?"
+    ]
+  },
+  "history": [
+    {
+      "when": "2022",
+      "title": "First workshops with the community",
+      "body": "The idea is explored at MozFest and at a Data & Society workshop on the social life of algorithmic harms, with support from Mozilla Foundation, Data & Society and Stanford CodeX.",
+      "link": {
+        "label": "Gratitude",
+        "url": "https://termsweservewith.org/gratitude"
+      },
+      "confirmed": false
+    },
+    {
+      "when": "",
+      "title": "Pilot with Kwanele",
+      "body": "A multi-stakeholder workshop with Kwanele, a South African startup using an AI chatbot in the context of gender-based violence prevention. It leads to new ways for users to understand the risks of the chatbot and to give the developers ongoing feedback.",
+      "link": {
+        "label": "Read about the pilot",
+        "url": "https://foundation.mozilla.org/en/blog/designing-critical-feminist-interventions/"
+      },
+      "confirmed": false
+    },
+    {
+      "when": "May 2023",
+      "title": "A new framework for coming to terms with algorithms",
+      "body": "A Data & Society essay reflects on terms of service, gender equity and chatbots.",
+      "link": {
+        "label": "Essay",
+        "url": "https://medium.com/datasociety-points/a-new-framework-for-coming-to-terms-with-algorithms-97c74d9667d0"
+      },
+      "confirmed": false
+    },
+    {
+      "when": "October 2023",
+      "title": "Rewriting the small print of everyday AI systems",
+      "body": "Stanford Law School publishes an update on engaging people on responsible AI terms.",
+      "link": {
+        "label": "Blog post",
+        "url": "https://law.stanford.edu/2023/10/04/engaging-on-responsible-ai-terms-rewriting-the-small-print-of-everyday-ai-systems/"
+      },
+      "confirmed": false
+    },
+    {
+      "when": "November 2023",
+      "title": "Five dimensions, published",
+      "body": "The academic paper \"Terms-we-serve-with: Five dimensions for anticipating and repairing algorithmic harm\" appears in Big Data & Society.",
+      "link": {
+        "label": "Paper",
+        "url": "https://doi.org/10.1177/20539517231211553"
+      },
+      "confirmed": false
+    }
+  ],
+  "exampleComments": []
+}

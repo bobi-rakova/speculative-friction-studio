@@ -24,20 +24,6 @@ then react to, annotate, contest or fork any passage. Contested passages are vis
 **Forks stay linked to the original creator's goal.** A fork copies the artifact, keeps the original's goal locked
 (enforced in `store.ts`, not just hidden in the UI), and links back. Published forks are listed on the original's page.
 
-**Debate summary** (`/a/summary/?id=…`). The AI drafts it from the annotations, with each point linked to
-the comments behind it, and the team edits it before using it:
-
-1. Claude (`claude-opus-5-5`, structured output) drafts an overview and points in five groups: what people want
-   changed, didn't understand, how it could fail them, what they want kept, and suggested next steps.
-   Each point cites comment ids. Ids are checked against the real comments, and points with no valid citation are dropped.
-2. The team rewrites, removes or adds points, and links or unlinks comments. Citations show as numbered chips that
-   jump to the comment in the evidence list below.
-3. Someone marks it reviewed. Any later edit sends it back to draft. The Markdown export says whether the summary
-   was reviewed and lists the cited comments with the same numbers as the page.
-
-If new comments arrive after a draft, the page says how many and offers a redraft. Without AI, "Start from an
-outline" builds one cited point per passage and kind, for the team to write up. The code is in `src/lib/summary-draft.ts`.
-
 **No moderation yet.** Annotations publish immediately. `addAnnotation` in `src/lib/store.ts` is where the
 moderation layer will go.
 
@@ -54,12 +40,8 @@ moderation layer will go.
 
    To make the library truly public, add a backend (accounts plus a database, for example Supabase) behind
    `src/lib/store.ts`. That's the only module that touches storage.
-3. **Move the summary's Claude call to a server.** For now the team pastes its own Claude API key on the summary
-   page. It's kept in their browser and sent only to Anthropic, which is fine for trying it out but not for a
-   public launch. Put `draftWithClaude` in `src/lib/summary-draft.ts` behind a server route that holds the key.
-   That fits naturally with the shared-storage backend.
-4. **Register speculativefriction.tech** and point it at the host (see below).
-5. **Moderation**, before or soon after the library takes public contributions from strangers.
+3. **Register speculativefriction.tech** and point it at the host (see below).
+4. **Moderation**, before or soon after the library takes public contributions from strangers.
 
 ## Run it locally
 
@@ -105,7 +87,7 @@ src/
     method/               The method and its sources
     templates/            Template gallery
     studio/               Dashboard, /new, /fork, /edit (seven-step creator flow)
-    a/                    Participant page; a/summary/ is the debate summary
+    a/                    Participant page
   content/
     design-fictions.ts    Terms-we-Serve-with and the AI agent social license, with their histories
   components/             Artifact renderer, page chrome, shared UI
@@ -113,12 +95,14 @@ src/
     types.ts              Domain model
     store.ts              Storage, forks, moderation hook. Swap for an API.
     readiness.ts          Per-step completeness and publish gating
-    summary.ts            Summary building and Markdown export
     templates.ts, seed.ts Starter templates; the Nightlight example (a fictional product)
     site.ts               Name, domain, navigation
 ```
 
 ## Not in this version
+
+**Debate summary.** An AI-drafted, team-edited summary of the annotations was built, then removed for now. The last
+commit that includes it is `9ecb3f5` (`src/app/a/summary/`, `src/lib/summary.ts`, `src/lib/summary-draft.ts`).
 
 Group rooms and facilitator tools, expert invites, voting, and classroom access. The data model leaves room for
 them (`AccessMode`, `GoalType`). New creators can pick only the "educate" goal type for now. The featured artifacts

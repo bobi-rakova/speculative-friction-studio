@@ -1,0 +1,74 @@
+{
+  "_guide": {
+    "how to use": "Copy this file once per artifact and fill in the empty values. Leave this _guide block as it is; it will be ignored. Anything you don't know yet can stay empty.",
+    "replaces": "REQUIRED. Which current artifact this one replaces: companion-license, terms-we-serve-with, or ai-agent-social-license.",
+    "creator": "REQUIRED: name, org, or both. Shown as the byline. For several people, separate names with commas.",
+    "blurb": "REQUIRED for the two Library artifacts. One or two sentences, shown on the home page and in the Library.",
+    "goal.type": "REQUIRED. One of: educate, debate, codesign.",
+    "goal.statement": "REQUIRED. One full sentence: who should come away knowing or deciding what.",
+    "grounding": "REQUIRED. The real, present-day thing the fiction is about, and a full link to it starting with https://",
+    "world.year": "REQUIRED. The year the fiction is set in, as a number without quotes, e.g. 2031. Replace the 0.",
+    "world.person": "REQUIRED. Who lives there: one specific person.",
+    "world.moment": "REQUIRED. The moment the product fails or surprises them.",
+    "world.frictionPoints": "Optional. Where someone should pause, question or refuse.",
+    "artifact.templateId": "REQUIRED. The visual style. One of: licence (terms or license; note the spelling), label (product label), incident (incident report).",
+    "artifact.title": "REQUIRED.",
+    "artifact.frame": "REQUIRED. The 'you are here' text readers see before the artifact, e.g. 'It is 2031. You have...'",
+    "artifact.passages": "REQUIRED. The clauses, label rows or report fields people comment on. Add or remove { } blocks as needed. Include numbers in the heading if you want them shown, e.g. '1. What it does'.",
+    "engagement": "true or false, without quotes, for each way people can respond. access is public (listed in the Library) or private_link.",
+    "engagement.seedQuestions": "REQUIRED: at least 1, ideally 2 or 3. Questions you want readers to answer.",
+    "history": "Optional, mainly for the two Library artifacts. How it was built, in the order to show it. 'when' is free text, e.g. 'Spring 2024'. Leave link label and url empty if there is none. Set confirmed to true once you have checked the entry. Use [] for no history.",
+    "exampleComments": "Optional, only for companion-license. Sample comments shown with it. passage is the passage's position, starting at 1. kind is one of: agree, question, affects_me, contest. Use [] for none."
+  },
+
+  "replaces": "",
+  "creator": {
+    "name": "",
+    "org": ""
+  },
+  "blurb": "",
+  "goal": {
+    "type": "",
+    "statement": ""
+  },
+  "grounding": {
+    "subject": "",
+    "sourceUrl": ""
+  },
+  "world": {
+    "year": 0,
+    "person": "",
+    "moment": "",
+    "frictionPoints": ""
+  },
+  "artifact": {
+    "templateId": "",
+    "title": "",
+    "frame": "",
+    "passages": [
+      { "heading": "", "text": "" },
+      { "heading": "", "text": "" },
+      { "heading": "", "text": "" }
+    ]
+  },
+  "engagement": {
+    "annotate": true,
+    "contest": true,
+    "reactions": true,
+    "fork": true,
+    "access": "public",
+    "seedQuestions": ["", ""]
+  },
+  "history": [
+    {
+      "when": "",
+      "title": "",
+      "body": "",
+      "link": { "label": "", "url": "" },
+      "confirmed": false
+    }
+  ],
+  "exampleComments": [
+    { "passage": 1, "kind": "", "author": "", "text": "" }
+  ]
+}

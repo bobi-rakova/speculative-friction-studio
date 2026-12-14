@@ -1,0 +1,220 @@
+{
+  "_about": {
+    "purpose": "Reference only; nothing to fill in here. Same structure as artifact-template.json, with each value replaced by the wording the website uses for that field.",
+    "step": "The studio step the field belongs to.",
+    "label": "The field's name on the website.",
+    "description": "The help text on the website.",
+    "example": "The grey example text inside the empty field on the website.",
+    "options": "The choices on the website. Use the key (left side) in your file.",
+    "note": "Not website text. Added here where the website says nothing, or to say where the value appears."
+  },
+
+  "replaces": {
+    "note": "Not on the website. One of: companion-license, terms-we-serve-with, ai-agent-social-license."
+  },
+
+  "creator": {
+    "name": {
+      "step": "1. Set the goal",
+      "label": "Your name (shown on the page)",
+      "example": "Ana Ruiz"
+    },
+    "org": {
+      "step": "1. Set the goal",
+      "label": "Team or organization (optional)",
+      "example": "Acme AI"
+    }
+  },
+
+  "blurb": {
+    "note": "No form field on the website. For the two featured artifacts, it appears under the title on the home page and in the Library."
+  },
+
+  "goal": {
+    "_step": "1. Set the goal: Who should come away knowing what",
+    "type": {
+      "label": "Goal type",
+      "options": {
+        "educate": "Educate: Teach users how the product works and where it fails",
+        "debate": "Debate: Open a policy or legal question (coming later)",
+        "codesign": "Co-design: Converge on a real artifact together (coming later)"
+      },
+      "note": "'Coming later' applies to the studio form. All three work in your files."
+    },
+    "statement": {
+      "label": "The goal, in one sentence",
+      "description": "Who should come away knowing or deciding what? Participants see this first.",
+      "example": "Beta users should come away knowing when the assistant hands off to a human and what it remembers."
+    }
+  },
+
+  "grounding": {
+    "_step": "2. Ground it: The real product page it's about",
+    "_description": "Name the present-day thing this fiction is about. Participants see it before the fiction, so they know what is real.",
+    "subject": {
+      "label": "Feature or product",
+      "example": "Our assistant's memory and crisis hand-off",
+      "note": "Appears on the artifact page after 'About something real today:', linked to sourceUrl."
+    },
+    "sourceUrl": {
+      "label": "Link to the real product page or help docs",
+      "example": "https://"
+    }
+  },
+
+  "world": {
+    "_step": "3. Worldbuild: One person, one moment, 1–3 years out",
+    "_description": "Be specific: one person, one year, one moment where the product fails or surprises them. Specific futures produce feedback people can act on.",
+    "_note": "These fields appear in the studio editor but not on the artifact page. Put anything readers need to know in artifact.frame.",
+    "year": {
+      "label": "Year",
+      "note": "The studio form offers the next three years. Your files can use any year."
+    },
+    "person": {
+      "label": "Who lives there",
+      "example": "Maya, 34, a night-shift nurse who talks to her companion on the drive home"
+    },
+    "moment": {
+      "label": "The moment the product fails or surprises them"
+    },
+    "frictionPoints": {
+      "label": "Friction points",
+      "example": "Where should someone pause, question or refuse?"
+    },
+    "_hopefulPrompts": {
+      "label": "Stuck in a dystopia? Try a hopeful-future prompt.",
+      "prompts": [
+        "What would make this person trust the product more than they do today?",
+        "Where does the product do the right thing, but the user can't tell?",
+        "What does the product do well enough that the user stops checking?",
+        "Who else is in the room when the product fails: a friend, a parent, a colleague?"
+      ]
+    }
+  },
+
+  "artifact": {
+    "_step": "4. Make the artifact: Pick a template and write it",
+    "templateId": {
+      "label": "Template",
+      "options": {
+        "licence": {
+          "name": "Terms or license",
+          "description": "Terms of service or a license from the future: what the product may do, what users can refuse, and how disputes are settled.",
+          "bestFor": "Consent, data use, hand-offs to humans, revoking access"
+        },
+        "label": {
+          "name": "Product label",
+          "description": "A nutrition-style label stuck on the product: ingredients, known side effects, warnings and who it is not for.",
+          "bestFor": "Model capabilities, known limits, intended and unintended users"
+        },
+        "incident": {
+          "name": "Incident report",
+          "description": "An incident report written after the product failed someone, set in the future: what happened, why, and what changed.",
+          "bestFor": "Failure modes, escalation paths, accountability"
+        }
+      }
+    },
+    "title": {
+      "label": "Title",
+      "note": "The studio pre-fills a title for each template: 'Terms of service, 2029', 'AI assistant: product label' or 'Incident report #2031-014'."
+    },
+    "frame": {
+      "label": "“You are here” frame",
+      "example": "It is 2031. You just signed up for…",
+      "note": "Appears in italics above the artifact. The website fills in the year from world.year."
+    },
+    "passages": {
+      "heading": { "label": "Passage heading" },
+      "text": { "label": "Passage text" },
+      "note": "The studio starts each template with the passages below. The text is a prompt to overwrite. You can use different passages.",
+      "startersByTemplate": {
+        "licence": [
+          { "heading": "1. What this product does", "text": "Describe, in plain words, what the product does for the person in your world." },
+          { "heading": "2. What it will never do", "text": "Name a limit the product commits to, even when it would be convenient to break it." },
+          { "heading": "3. When a human takes over", "text": "Say when the product hands off to a person, and how fast." },
+          { "heading": "4. What it remembers", "text": "Say what is stored, for how long, and who can see it." },
+          { "heading": "5. When it gets it wrong", "text": "Name a failure mode the product has, and what the user can do about it." },
+          { "heading": "6. Withdrawing consent", "text": "Say how a user revokes consent and what happens to their data." }
+        ],
+        "label": [
+          { "heading": "Made from", "text": "What data and models the product is built on." },
+          { "heading": "Good at", "text": "The two or three things it reliably does well." },
+          { "heading": "Known side effects", "text": "A failure mode users have run into." },
+          { "heading": "Not suitable for", "text": "Who or what situations it should not be used for." },
+          { "heading": "Warnings", "text": "What a user should watch for." },
+          { "heading": "If something goes wrong", "text": "Where to report it and what happens next." }
+        ],
+        "incident": [
+          { "heading": "Summary", "text": "One paragraph: what happened to whom." },
+          { "heading": "Timeline", "text": "The moments that mattered, in order." },
+          { "heading": "What the user saw", "text": "The failure from the user's point of view." },
+          { "heading": "Root cause", "text": "Why the product behaved this way." },
+          { "heading": "What we changed", "text": "The fix, and what it costs the product." },
+          { "heading": "Open questions", "text": "What the team still disagrees about." }
+        ]
+      }
+    }
+  },
+
+  "engagement": {
+    "_step": "5. Choose how others engage: Annotate, contest, fork; who can see it",
+    "annotate": {
+      "label": "Annotate",
+      "description": "Agree, ask a question, or say how it would affect them"
+    },
+    "contest": {
+      "label": "Contest",
+      "description": "Mark a passage as contested, with a reason. Visible to everyone."
+    },
+    "reactions": {
+      "label": "One-tap reactions",
+      "description": "Clear, unclear, worried, hopeful: for low-effort visitors"
+    },
+    "fork": {
+      "label": "Fork",
+      "description": "Participants can make their own version. Forks keep your goal and link back."
+    },
+    "access": {
+      "label": "Who can join",
+      "options": {
+        "private_link": "Private link: Only people you share the link with",
+        "public": "Public library: Listed in the library for anyone to read, annotate and fork. Not moderated yet."
+      }
+    },
+    "seedQuestions": {
+      "label": "Seed questions (2 or 3)",
+      "example": "Would you want a human to take over in the moment described in clause 3?",
+      "note": "Appear beside the artifact under 'The creator is asking'."
+    }
+  },
+
+  "history": {
+    "note": "No form field on the website. Appears at the bottom of the artifact page under 'How it was built: From speculation to practice'. Dates and titles also appear on the Library cards.",
+    "when": { "note": "Date shown above the entry. Free text, e.g. 'Spring 2024'." },
+    "title": { "note": "Heading of the entry." },
+    "body": { "note": "A sentence or two under the heading. Artifact page only." },
+    "link": {
+      "label": { "note": "The link's text, e.g. 'Paper'." },
+      "url": { "note": "Where the link goes." }
+    },
+    "confirmed": { "note": "While any entry is false, the page shows 'This history is being confirmed.'" }
+  },
+
+  "exampleComments": {
+    "note": "What a participant fills in when they select a passage. Only used for companion-license.",
+    "passage": { "note": "Position of the passage, starting at 1." },
+    "kind": {
+      "options": {
+        "agree": "Agree: What works here?",
+        "question": "Question: What's unclear?",
+        "affects_me": "This would affect me: This would affect me because…",
+        "contest": "Contest: Why should this change?"
+      }
+    },
+    "author": {
+      "example": "Your name (optional)",
+      "note": "Shown as 'Anonymous' if empty."
+    },
+    "text": { "note": "The comment. The website's example text is the question after each kind above." }
+  }
+}

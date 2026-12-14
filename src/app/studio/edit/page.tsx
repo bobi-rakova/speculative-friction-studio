@@ -437,7 +437,6 @@ function PublishStep({ p }: { p: Project }) {
         <p className="hint">Prototype note: pages are stored in this browser, so the link works here only until a backend is added.</p>
         <div className="flex gap-3">
           <Link href={`/a/?id=${p.id}`} className="btn-secondary">Open the page</Link>
-          <Link href={`/a/summary/?id=${p.id}`} className="btn-secondary">See the summary</Link>
           <button className="btn-ghost" onClick={() => updateProject(p.id, (x) => ({ ...x, status: "draft", publishedAt: null }))}>Unpublish</button>
         </div>
       </div>

@@ -15,7 +15,7 @@ export default function StudioPage() {
   return (
     <>
       <PageHeader eyebrow="Studio" title="Your artifacts">
-        Your drafts and published artifacts, with the debate summary for each. Saved in this browser.
+        Your drafts and published artifacts. Saved in this browser.
       </PageHeader>
       <section className="mx-auto max-w-6xl px-5">
         <div className="mb-4 flex justify-end">
@@ -45,10 +45,7 @@ export default function StudioPage() {
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-2">
                     {p.status === "published" && (
-                      <>
-                        <Link href={`/a/?id=${p.id}`} className="btn-ghost">Page</Link>
-                        <Link href={`/a/summary/?id=${p.id}`} className="btn-secondary">Summary · {notes}</Link>
-                      </>
+                      <Link href={`/a/?id=${p.id}`} className="btn-secondary">Page · {notes} {notes === 1 ? "note" : "notes"}</Link>
                     )}
                     <Link href={`/studio/edit/?id=${p.id}`} className="btn-secondary">Edit</Link>
                     <button

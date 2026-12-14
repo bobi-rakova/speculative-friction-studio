@@ -13,7 +13,7 @@ const PRINCIPLES = [
   {
     title: "Contestability is a commitment",
     source: "Terms-we-Serve-with",
-    body: "Any participant can mark a passage as contested and give a reason. Contested passages are visible to everyone, and they lead the summary, not its footnotes.",
+    body: "Any participant can mark a passage as contested and give a reason. Contested passages are visible to everyone.",
   },
   {
     title: "Licenses are social, not only legal",
@@ -30,11 +30,6 @@ const PRINCIPLES = [
     source: "Ed Finn's worldbuilding workshops",
     body: "Explore two or three futures rather than one. When a group gets stuck in dystopia, the studio offers a hopeful-future prompt to unstick them.",
   },
-  {
-    title: "Traceable summaries",
-    source: "Studio principle",
-    body: "Every claim in a summary links to the annotations behind it, and shows who took part, so readers can judge how representative it is.",
-  },
 ];
 
 export default function MethodPage() {
@@ -47,7 +42,7 @@ export default function MethodPage() {
       <section className="mx-auto max-w-6xl px-5">
         <div className="grid gap-px overflow-hidden rounded-lg border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map((p) => (
-            <div key={p.title} className="bg-card p-6">
+            <div key={p.title} className="bg-card p-6 md:last:col-span-2">
               <p className="eyebrow">{p.source}</p>
               <h2 className="mt-2 text-xl font-semibold">{p.title}</h2>
               <p className="mt-2 text-[15px] text-ink-soft">{p.body}</p>
