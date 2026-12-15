@@ -82,7 +82,7 @@ export default function Home() {
       {/* Problem */}
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <p className="eyebrow"></p>
-        <h2 className="mt-2 max-w-2xl text-3xl font-semibold">A future you can&apos;t argue with doesn&apos;t move anything</h2>
+        <h2 className="mt-2 max-w-2xl text-3xl font-semibold">A future you can&apos;t have a dialogue with doesn&apos;t change your mind about the present</h2>
         <p className="mt-4 max-w-2xl text-ink-soft">
           Most AI foresight — trend reports, scenario decks, board memos — describes what might happen at a level no
           one can act on. Our vision is that dialogue toward prosocial goals needs to make frictions visible and engage
