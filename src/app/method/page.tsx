@@ -35,6 +35,86 @@ const RESOURCES = [
   },
 ];
 
+type Reading = { title: string; href: string; note: React.ReactNode };
+
+const FICTION: { heading: string; items: Reading[] }[] = [
+  {
+    heading: "Science fiction for innovation",
+    items: [
+      {
+        title: "Imagination Desk",
+        href: "https://csi.asu.edu/category/projects/imagination-desk/",
+        note: (
+          <>
+            <span className="font-medium text-ink">Arizona State University&apos;s Center for Science and the Imagination</span>{" "}
+            2026 podcast episodes on AI and imagination, with Pat Pataranutaporn, Brian Christian and others.
+          </>
+        ),
+      },
+      {
+        title: "Science fiction and the quest for innovation",
+        href: "https://www.sciencedirect.com/science/article/abs/pii/S0166497225000045",
+        note: "A 2025 journal article.",
+      },
+      {
+        title: "Science, Fiction, and Entrepreneurship",
+        href: "https://journals.sagepub.com/doi/10.1177/25151274251374657",
+        note: "Brändle and Kuckertz, 2025, on teaching founders futures thinking through sci-fi.",
+      },
+      {
+        title: "What Companies that Excel at Strategic Foresight Do Differently",
+        href: "https://www.bcg.com/publications/2026/what-companies-that-excel-at-strategic-foresight-do-differently",
+        note: "BCG, 2026, on foresight in general rather than science fiction.",
+      },
+    ],
+  },
+  {
+    heading: "Design fiction for AI and policy",
+    items: [
+      {
+        title: "What can science fiction tell us about the future of AI policy?",
+        href: "https://link.springer.com/article/10.1007/s00146-021-01273-2",
+        note: "Andrew Dana Hudson, Ed Finn and Ruth Wylie, AI & Society, 2023. After reading 96 AI stories and interviewing experts, they found most fiction stuck on killer robots and superintelligence, and called for stories about bias, accountability and consent instead.",
+      },
+      {
+        title: "Fostering Design-Policy Collaboration through Contestation",
+        href: "https://arxiv.org/pdf/2603.28331",
+        note: "A 2026 paper on an “adversarial futuring” method.",
+      },
+      {
+        title: "The future of AI in government services and global risks",
+        href: "https://link.springer.com/article/10.1186/s40309-025-00253-9",
+        note: "A 2025 article drawing lessons from design fictions.",
+      },
+      {
+        title: "Hopeful Failure: How Collaborative Design Fiction Reimagines AI",
+        href: "https://doi.org/10.1145/3800645.3813092",
+        note: "A 2026 ACM paper.",
+      },
+    ],
+  },
+  {
+    heading: "Fiction and science",
+    items: [
+      {
+        title: "Advancing science by designing for surprise",
+        href: "https://gking.harvard.edu/publication/advancing-science-by-designing-for-surprise/",
+        note: "James Evans, Casey Petroff and Gary King, Science, July 16, 2026. They argue that a scientist's job is to shift what the widest audience expects, so framing and audience should be designed, not added at the end. It doesn't discuss fiction, but it supports the case for artifacts that make a future surprising to people outside expert circles.",
+      },
+      {
+        title: "The science fiction science method",
+        href: "https://www.nature.com/articles/s41586-025-09194-6",
+        note: "Iyad Rahwan, Azim Shariff and Jean-François Bonnefon, Nature, 2025. They propose testing how people react to future technologies by putting them in simulated future scenarios, before those technologies are built.",
+      },
+      {
+        title: "Thought Experiment: Science Fiction as a Science Driver",
+        href: "https://physics.aps.org/articles/v19/15",
+        note: "Charles Day, Physics Magazine, February 2, 2026. A response to Rahwan's paper, arguing that real science fiction engages people more than realistic simulations do.",
+      },
+    ],
+  },
+];
+
 const PRINCIPLES = [
   {
     title: "",
@@ -66,9 +146,21 @@ const PRINCIPLES = [
 export default function MethodPage() {
   return (
     <>
-      <PageHeader title="Friction is an active research area in AI safety and interface design">
-        What is friction? In a new paper characterizing the emerging frictional AI field based on the last decade of human-AI interaction research, we find that friction is a viable design strategy to foster users’ cognitive engagement, learning, and critical AI literacy. Beyond the interaction layer, I define friction as the technical, organizational, or institutional resistance built into or encountered across an AI system lifecycle. When accidental, it can impede adoption; when well-designed, frictional interventions can reduce the risks of overreliance on AI and foster prosocial outcomes like critical thinking and shared understanding. “Friction for us has to do with obstacles,” says Hayagreeva Rao, a professor of organizational behavior at Stanford Graduate School of Business. 
-
+      <PageHeader title="The research behind friction and fiction">
+        <p>
+          Speculative F(r)iction Studio sits where two fields of research meet. Research on friction shows that
+          well-designed pauses and obstacles can keep people thinking critically when they use AI. Research on fiction
+          shows that stories and artifacts from possible futures help people imagine, debate and shape technology before
+          it arrives. On this page you&apos;ll find our own work on frictional AI, followed by the wider evidence for
+          using fiction in innovation, policy and science.
+        </p>
+        <p className="mt-4 text-base">
+          <strong className="font-semibold text-ink">What is friction?</strong> In{" "}
+          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7700118" className="underline decoration-brand/40 underline-offset-4 hover:text-brand hover:decoration-brand">
+            a new paper characterizing the emerging frictional AI field
+          </a>{" "}
+          based on the last decade of human-AI interaction research, we find that friction is a viable design strategy to foster users’ cognitive engagement and critical thinking.
+        </p>
       </PageHeader>
       <section className="mx-auto max-w-6xl px-5 pt-6">
         <h2 className="text-3xl font-semibold">Research and resources</h2>
@@ -90,6 +182,31 @@ export default function MethodPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-16">
+        <h2 className="text-3xl font-semibold">Fiction research evidence</h2>
+        <p className="mt-3 max-w-2xl text-ink-soft">
+          We&apos;ve seen growing evidence for the impact of using fiction to empower AI innovation, policy, education, as
+          well as science.
+        </p>
+        <div className="mt-8 grid gap-10 lg:grid-cols-3">
+          {FICTION.map((group) => (
+            <div key={group.heading}>
+              <h3 className="border-t-2 border-ink pt-4 text-xl font-semibold">{group.heading}</h3>
+              <ul className="mt-5 space-y-5">
+                {group.items.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} className="font-sans font-semibold leading-snug underline decoration-brand/40 underline-offset-4 hover:text-brand hover:decoration-brand">
+                      {r.title}
+                    </a>
+                    <p className="mt-1.5 text-[15px] text-ink-soft">{r.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
     </>
   );

@@ -9,7 +9,10 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-2.5">
           <Image src="/images/logo.webp" alt="" width={28} height={28} className="shrink-0 rounded-md" priority />
           <span className="font-sans text-lg font-semibold">
-            <span className="sm:hidden">{SITE.shortName}</span>
+            <abbr title={SITE.name} className="no-underline sm:hidden">
+              <span aria-hidden>{SITE.shortName}</span>
+              <span className="sr-only">{SITE.name}</span>
+            </abbr>
             <span className="hidden sm:inline">{SITE.name}</span>
           </span>
         </Link>
@@ -33,7 +36,7 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-rule">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          The Studio builds on{" "}
+          <span className="font-medium text-ink-soft">{SITE.shortName}</span>, short for {SITE.name}, builds on{" "}
           <a href={SITE.parent.url} className="underline decoration-rule underline-offset-4 hover:text-ink">
             the Speculative Friction in AI
           </a>

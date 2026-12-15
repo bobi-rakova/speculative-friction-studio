@@ -5,10 +5,26 @@ import { FEATURED } from "@/content/design-fictions";
 import { SITE } from "@/lib/site";
 
 const LOOP = [
-  { n: "01", title: "Set a goal", body: "One sentence: who should come away knowing or deciding what. Ground it in a real product page, bill or case." },
-  { n: "02", title: "Build the artifact", body: "Worldbuild a moment a few years out, then make the thing from that future: a license, a label, an incident report." },
-  { n: "03", title: "Invite friction", body: "People annotate, contest clauses and say how it would affect them. Disagreement is visible, not buried." },
-  { n: "04", title: "Bring it back", body: "Take what people said back to the team: into the roadmap, the help docs, the audit file." },
+  {
+    n: "01",
+    title: "Create an artifact",
+    body: "Picture a moment from a possible future and make a tangible artifact from it, built around a point of productive or unproductive friction.",
+  },
+  {
+    n: "02",
+    title: "Debate",
+    body: "Your team and others comment on the artifact, question, or even contest it, so you can see where people disagree and explore other possibilities.",
+  },
+  {
+    n: "03",
+    title: "Get the insight",
+    body: "SF Studio turns the debate into a report showing where people agreed, disagreed, what they misunderstood, and what they'd change.",
+  },
+  {
+    n: "04",
+    title: "Iterate",
+    body: "Each disagreement becomes a question or scenario to explore further through real-world case studies, workshops, and forecasting.",
+  },
 ];
 
 const AUDIENCES = [
@@ -94,7 +110,6 @@ export default function Home() {
       <section className="border-y border-rule bg-card/60">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-3xl font-semibold">How it works</h2>
-          <p className="mt-2 max-w-2xl text-ink-soft">A creator publishes once. Everyone engages with the same page, and what they say can change something real.</p>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {LOOP.map((s) => (
               <li key={s.n} className="border-t-2 border-ink pt-4">

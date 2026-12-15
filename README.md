@@ -86,7 +86,8 @@ src/
   app/
     page.tsx              Landing
     library/              Public library (featured artifacts and community artifacts)
-    method/               The method and its sources
+    method/               Research and resources, and the method
+    pricing/              Business model and pricing
     templates/            Template gallery
     signin/               Where sign-in links land
     studio/               Dashboard, /new, /fork, /edit (seven-step creator flow)
