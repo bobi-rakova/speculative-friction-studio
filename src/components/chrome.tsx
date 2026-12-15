@@ -36,11 +36,12 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-rule">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          <span className="font-medium text-ink-soft">{SITE.shortName}</span>, short for {SITE.name}, builds on{" "}
+          <span className="font-medium text-ink-soft">{SITE.shortName}</span>
+          {/* , short for {SITE.name}, builds on{" "}
           <a href={SITE.parent.url} className="underline decoration-rule underline-offset-4 hover:text-ink">
             the Speculative Friction in AI
           </a>
-          {" "}community and collaborative projects
+          {" "}community and collaborative projects */}
         </p>
         <p>{SITE.domain} · Bogdana Rakova</p>
       </div>

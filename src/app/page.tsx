@@ -89,12 +89,12 @@ export default function Home() {
           with them.
         </p>
         <p className="mt-4 max-w-2xl text-ink-soft">
-          Our mission is to foster the development of design fiction artifacts that:
+          Our mission is to enable the development of design fiction artifacts that:
         </p>
         <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 text-ink-soft marker:text-friction">
-          <li>Aid the evaluation and mitigation of AI risks</li>
-          <li>Foster appropriate reliance on AI-generated outputs</li>
-          <li>Encourage reflection and finding common ground</li>
+          <li>Empower everyone to participate in AI scenarios for the future</li>
+          <li>Advance prosocial outcomes such as child safety and critical thinking</li>
+          <li>Foster human-centered AI design interfaces and innovation</li>
         </ul>
         <p className="mt-10 text-sm font-medium text-muted">
           Twelve years of how AI&apos;s future has been imagined in public through books, essays, government reports, papers, etc. Hover over the dots to explore a set of scenarios.

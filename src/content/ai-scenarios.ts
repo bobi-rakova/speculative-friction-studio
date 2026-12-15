@@ -26,6 +26,11 @@ export interface ScenarioEvent {
    * null where the CSV says "Not estimated": those render at the floor size.
    */
   engagementEstimate: number | null;
+  /**
+   * A later version of the same scenario (a journal version, an update). Each scenario gets one dot, at its
+   * first appearance; later versions are mentioned in its tooltip instead of getting a dot of their own.
+   */
+  later?: { text: string; link: string };
 }
 
 export const AI_SCENARIOS: ScenarioEvent[] = [
@@ -118,6 +123,7 @@ export const AI_SCENARIOS: ScenarioEvent[] = [
     estEngagement: "10K-100K",
     engagementBasis: "220 karma, 65 comments on LessWrong",
     engagementEstimate: 32_000,
+    later: { text: "Later published as an ICML 2025 position paper (PMLR vol. 267)", link: "https://proceedings.mlr.press/v267/kulveit25a.html" },
   },
   {
     date: "2025-04-03",
@@ -163,6 +169,7 @@ export const AI_SCENARIOS: ScenarioEvent[] = [
     estEngagement: "Not estimated",
     engagementBasis: "Not covered by the reach estimate",
     engagementEstimate: null,
+    later: { text: "Updated with a practical toolkit by the Government Office for Science, 15 Jun 2026", link: "https://www.gov.uk/government/publications/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai" },
   },
   {
     date: "2025-07-09",
@@ -178,21 +185,6 @@ export const AI_SCENARIOS: ScenarioEvent[] = [
     estEngagement: "8.9M views",
     engagementBasis: "YouTube view count, Dec 2025",
     engagementEstimate: 8_900_000,
-  },
-  {
-    date: "2025-10-06",
-    precision: "day",
-    scenario: "Gradual Disempowerment",
-    event: "Published as ICML 2025 position paper",
-    authors: "Kulveit et al.",
-    format: "Conference paper",
-    firstAppeared: "PMLR vol. 267",
-    source: "PMLR page metadata",
-    confirmed: "yes",
-    link: "https://proceedings.mlr.press/v267/kulveit25a.html",
-    estEngagement: "Not estimated",
-    engagementBasis: "Not covered by the reach estimate",
-    engagementEstimate: null,
   },
   {
     date: "2026-01-27",
@@ -240,21 +232,6 @@ export const AI_SCENARIOS: ScenarioEvent[] = [
     estEngagement: "100K-1M",
     engagementBasis: "No view counts; press in Semafor, Parliament Magazine, Le Grand Continent and others, called viral (own estimate)",
     engagementEstimate: 316_000,
-  },
-  {
-    date: "2026-06-15",
-    precision: "day",
-    scenario: "UK AI Scenarios 2030",
-    event: "Updated report and practical toolkit",
-    authors: "UK Government Office for Science",
-    format: "Government report + toolkit",
-    firstAppeared: "GOV.UK",
-    source: "GOV.UK publication page",
-    confirmed: "yes",
-    link: "https://www.gov.uk/government/publications/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai",
-    estEngagement: "Not estimated",
-    engagementBasis: "Not covered by the reach estimate",
-    engagementEstimate: null,
   },
   {
     date: "2026-12-09",

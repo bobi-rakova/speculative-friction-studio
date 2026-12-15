@@ -88,6 +88,7 @@ src/
     library/              Public library (featured artifacts and community artifacts)
     method/               Research and resources, and the method
     pricing/              Business model and pricing
+    about/                Origins, contributors and links
     templates/            Template gallery
     signin/               Where sign-in links land
     studio/               Dashboard, /new, /fork, /edit (seven-step creator flow)

@@ -149,6 +149,14 @@ export function ScenarioTimeline() {
                 <p className="mt-1 text-xs text-muted">{e.authors}</p>
                 <p className="mt-1 text-xs text-muted">Reach: {e.estEngagement}</p>
                 {note && <p className={`mt-1 text-xs ${confirmed ? "text-muted" : "text-question"}`}>{note}</p>}
+                {e.later && (
+                  <p className="mt-1 text-xs text-ink-soft">
+                    {e.later.text}.{" "}
+                    <a href={e.later.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      Later version ↗
+                    </a>
+                  </p>
+                )}
                 <a
                   href={e.link}
                   target="_blank"

@@ -12,6 +12,8 @@ export const SITE = {
   parent: { name: "Speculative Friction", url: "https://speculativefriction.org" },
   designFictionsUrl: "https://speculativefriction.org/designfictions",
   /** Where "Book a pilot sprint" on /pricing/ goes (a mailto: or booking link). The button is hidden while empty. */
+  /** Bogdana's personal site, linked from her name at the top of /about/. */
+  personalUrl: "https://bobirakova.com/" as string,
   contactUrl: "mailto:b.rakova@gmail.com?subject=Pilot%20design%20fiction%20sprint" as string,
 };
 
@@ -20,5 +22,6 @@ export const NAV = [
   { href: "/method/", label: "Research" },
   { href: "/templates/", label: "Templates" },
   { href: "/pricing/", label: "Pricing" },
+  { href: "/about/", label: "About" },
   { href: "/studio/", label: "Studio" },
 ];
