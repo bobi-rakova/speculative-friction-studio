@@ -23,7 +23,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link href="/studio/new/" className="btn-primary ml-2 hidden sm:inline-flex">
-            Start an artifact
+            Build an artifact
           </Link>
         </nav>
       </div>

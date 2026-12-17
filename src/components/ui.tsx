@@ -36,7 +36,7 @@ export function NotFound({ what = "artifact" }: { what?: string }) {
       </p>
       <div className="mt-6 flex justify-center gap-3">
         <Link href="/studio/" className="btn-secondary">Go to the studio</Link>
-        <Link href="/studio/new/" className="btn-primary">Start an artifact</Link>
+        <Link href="/studio/new/" className="btn-primary">Build an artifact</Link>
       </div>
     </div>
   );

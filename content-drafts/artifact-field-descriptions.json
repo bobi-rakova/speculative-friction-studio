@@ -93,7 +93,7 @@
   },
 
   "artifact": {
-    "_step": "4. Make the artifact: Pick a template and write it",
+    "_step": "4. Build the artifact: Pick a template and write it",
     "templateId": {
       "label": "Template",
       "options": {

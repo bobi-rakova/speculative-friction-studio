@@ -31,7 +31,7 @@ function NewProject() {
 function Gate() {
   const query = useSearchParams().toString();
   return (
-    <MembersOnly title="Sign in to start an artifact" next={`/studio/new/${query ? `?${query}` : ""}`}>
+    <MembersOnly title="Sign in to build an artifact" next={`/studio/new/${query ? `?${query}` : ""}`}>
       <NewProject />
     </MembersOnly>
   );

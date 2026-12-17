@@ -7,8 +7,8 @@ import { SITE } from "@/lib/site";
 const LOOP = [
   {
     n: "01",
-    title: "Create an artifact",
-    body: "Picture a moment from a possible future and make a tangible artifact from it, built around a point of productive or unproductive friction.",
+    title: "Build an artifact",
+    body: "Picture a moment from a possible future and build a tangible artifact from it, shaped around a point of productive or unproductive friction.",
   },
   {
     n: "02",
@@ -53,11 +53,12 @@ export default function Home() {
         <div>
           <p className="eyebrow mb-4"></p>
           <h1 className="text-5xl font-semibold leading-[1.05] sm:text-6xl">
-            Artifacts from possible futures, <span className="italic text-friction">so we can question the present.</span>
+            Artifacts from possible futures, <span className="italic text-friction">
+              so we can stress-test AI product roadmaps.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-soft">{SITE.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/studio/new/" className="btn-primary px-5 py-2.5">Start an artifact</Link>
+            <Link href="/studio/new/" className="btn-primary px-5 py-2.5">Build an artifact</Link>
             <Link href="/library/" className="btn-secondary px-5 py-2.5">Explore the library</Link>
           </div>
         </div>

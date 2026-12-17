@@ -7,7 +7,7 @@ export const STEPS: { id: StepId; label: string; blurb: string }[] = [
   { id: "goal", label: "Set the goal", blurb: "Who should come away knowing what" },
   { id: "ground", label: "Ground it", blurb: "The real product page it's about" },
   { id: "world", label: "Worldbuild", blurb: "One person, one moment, 1–3 years out" },
-  { id: "make", label: "Make the artifact", blurb: "Pick a template and write it" },
+  { id: "make", label: "Build the artifact", blurb: "Pick a template and write it" },
   { id: "engage", label: "Choose how others engage", blurb: "Annotate, contest, fork; who can see it" },
   { id: "review", label: "Get a second read", blurb: "Optional sign-off from a colleague" },
   { id: "publish", label: "Publish", blurb: "Private link or public library" },
