@@ -124,6 +124,20 @@ type Person = { name: string; role: string; href: string };
 
 const CONTRIBUTORS: { group: string; people: Person[] }[] = [
   {
+    group: "Advisors and collaborators",
+    people: [
+      { name: "Pamela Dubin", role: "Mentor", href: "https://www.linkedin.com/in/pameladubin/" },
+      { name: "Amy Schapiro Raikar", role: "Advisor", href: "https://www.linkedin.com/in/amyraikar/" },
+      { name: "Brett M. Frischmann", role: "Collaborator", href: "https://www.linkedin.com/in/brett-frischmann-2592a616/" },
+      { name: "Chiara Natali", role: "Collaborative academic paper and workshop", href: "https://www.linkedin.com/in/chiaranatali/" },
+      { name: "Val Elefante", role: "Co-author of two interviews", href: post("collective-bargaining-through-code") },
+      { name: "Brandon Jackson", role: "Feedback on the series launch", href: post("introducing-a-new-blog-series-speculative") },
+      { name: "Zachary Schlosser", role: "Collaborative workshop", href: post("introducing-a-new-blog-series-speculative") },
+      { name: "Tyson Cole", role: "Collaborative workshop", href: post("legal-fiction-as-institutional-imagination") },
+      { name: "Sophia Kim", role: "Artwork for Synthetic Creativity", href: post("synthetic-creativity") },
+    ],
+  },
+  {
     group: "Fiction writers",
     people: [
       { name: "Melissa Rae Gunning", role: "Talking Heads", href: post("talking-heads") },
@@ -143,19 +157,6 @@ const CONTRIBUTORS: { group: string; people: Person[] }[] = [
       { name: "Michael Atleson", role: "Cautionary Tales and Compliance", href: post("cautionary-tales-and-compliance-becoming") },
       { name: "Andreu Belsunces", role: "Hype as Governance", href: post("hype-as-governance") },
       { name: "Tamara Kneese", role: "Building AI and AI Governance from the Ground Up", href: post("building-ai-and-ai-governance-from") },
-    ],
-  },
-  {
-    group: "Board of advisors, mentors, and collaborators",
-    people: [
-      { name: "Amy Schapiro Raikar", role: "Board Advisor", href: post("the-case-for-cognitive-speed-bumps") },
-      { name: "Brett M. Frischmann", role: "Mentor and collaborator", href: post("the-case-for-cognitive-speed-bumps") },
-      { name: "Chiara Natali", role: "Collaborative academic paper and workshop", href: post("the-case-for-cognitive-speed-bumps") },
-      { name: "Val Elefante", role: "Co-author of two interviews", href: post("collective-bargaining-through-code") },
-      { name: "Brandon Jackson", role: "Feedback on the series launch", href: post("introducing-a-new-blog-series-speculative") },
-      { name: "Zachary Schlosser", role: "Collaborative workshop", href: post("introducing-a-new-blog-series-speculative") },
-      { name: "Tyson Cole", role: "Collaborative workshop", href: post("legal-fiction-as-institutional-imagination") },
-      { name: "Sophia Kim", role: "Artwork for Synthetic Creativity", href: post("synthetic-creativity") },
     ],
   },
 ];
@@ -200,7 +201,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-16">
-        <h2 className="text-3xl font-semibold">Volunteer contributors</h2>
+        <h2 className="text-3xl font-semibold">Contributors</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
           The project has grown through people who gave their time: writing fiction, sitting for interviews, editing,
           drawing and giving feedback. Thank you.
