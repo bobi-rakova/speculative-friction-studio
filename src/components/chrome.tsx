@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AccountLink } from "@/components/account-link";
 import { NAV, SITE } from "@/lib/site";
 
 export function SiteHeader() {
@@ -16,12 +17,13 @@ export function SiteHeader() {
             <span className="hidden sm:inline">{SITE.name}</span>
           </span>
         </Link>
-        <nav className="font-sans flex items-center gap-0.5 text-sm sm:gap-1">
+        <nav className="font-sans -mx-2 flex max-w-[calc(100%+1rem)] items-center gap-0.5 overflow-x-auto whitespace-nowrap px-2 text-sm sm:mx-0 sm:max-w-none sm:gap-1 sm:overflow-visible sm:px-0">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="rounded-full px-2 py-1.5 text-ink-soft hover:bg-paper-deep hover:text-ink sm:px-3">
               {n.label}
             </Link>
           ))}
+          <AccountLink className="max-w-[10rem] truncate rounded-full px-2 py-1.5 text-ink-soft hover:bg-paper-deep hover:text-ink sm:px-3" />
           <Link href="/studio/new/" className="btn-primary ml-2 hidden sm:inline-flex">
             Build an artifact
           </Link>

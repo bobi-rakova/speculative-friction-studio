@@ -35,8 +35,29 @@ comments. Until there are moderation tools, remove abusive ones in the Supabase 
 
 ## Accounts and storage
 
-Artifacts, comments, reactions and forks are stored in [Supabase](https://supabase.com). Creators sign in with an email
-link. Visitors can comment as guests if "Allow anonymous sign-ins" is on in Supabase; otherwise they're asked to sign in.
+Artifacts, comments, reactions and forks are stored in [Supabase](https://supabase.com). There are four levels:
+
+| Who | How they get in | What they can do |
+|---|---|---|
+| Visitor | Nothing | Read public artifacts, open private links |
+| Anonymous visitor | Comments without giving an email (needs "Allow anonymous sign-ins") | Also comment and react |
+| Guest | "Guest login" on `/signin/`: an email link, no password | Also build, fork and save drafts |
+| Full account | "Create an account" (name and password), or later on `/account/` | Also publish |
+
+The database enforces publishing (`supabase/migrations/20261229000000_full_accounts.sql`), not just the page. Artifacts
+published before that migration stay published and editable. An anonymous visitor who then signs in with an email link
+or creates an account keeps their comments, because the same account gets the email.
+
+Accounts can also share optional details about their work: role, sector, organization, what brings them here,
+and whether they want emails about major releases (off unless ticked). They're never shown on the site. The options
+are in `src/lib/profile.ts`. To read them, use the `private.accounts` view in the SQL Editor, for example
+`select role, count(*) from private.accounts group by role;`. Email only the people where `wants_updates` is true.
+
+In the Supabase dashboard, under Authentication:
+
+- Keep **Confirm email** on, and set the **minimum password length** to 8, matching `MIN_PASSWORD` in `src/lib/supabase.ts`.
+- Anonymous visitors who add an email get the **Change email address** template. Reword it for them, for example
+  "Confirm your email to finish signing in to Speculative F(r)iction Studio".
 
 - `supabase/migrations/` creates the tables and the access rules. The rules are what protect people's work: the key in
   `src/lib/supabase.ts` is public by design. Never add a secret or `service_role` key to this repo.

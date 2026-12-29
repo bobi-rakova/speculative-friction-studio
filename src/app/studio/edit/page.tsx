@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { ArtifactView } from "@/components/artifact-view";
-import { MembersOnly } from "@/components/sign-in";
+import { FullAccountNeeded, MembersOnly } from "@/components/sign-in";
 import { Loading, NotFound, Problem, StatusPill, Toggle } from "@/components/ui";
 import { missing, readyToPublish, STEPS, type StepId } from "@/lib/readiness";
 import { isFeatured, uid, useEditor, withTemplate, type SaveState } from "@/lib/store";
 import { useSearchParams } from "next/navigation";
+import { useAuth } from "@/lib/supabase";
 import { TEMPLATES } from "@/lib/templates";
 import type { Project } from "@/lib/types";
 
@@ -441,6 +442,7 @@ function ReviewStep({ p, save }: StepProps) {
 
 function PublishStep({ p, save, saveState }: StepProps & { saveState: SaveState }) {
   const [copied, setCopied] = useState(false);
+  const { fullAccount } = useAuth();
   const url = typeof window !== "undefined" ? `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/a/?id=${p.id}` : "";
   if (p.status === "published") {
     return (
@@ -471,10 +473,16 @@ function PublishStep({ p, save, saveState }: StepProps & { saveState: SaveState 
           )))}
         </ul>
       )}
-      <button className="btn-primary" disabled={!ready || saveState.status === "error"}
-        onClick={() => save((x) => ({ ...x, status: "published", publishedAt: new Date().toISOString() }))}>
-        {p.engagement.access === "public" ? "Publish to the public library" : "Publish as a private link"}
-      </button>
+      {fullAccount ? (
+        <button className="btn-primary" disabled={!ready || saveState.status === "error"}
+          onClick={() => save((x) => ({ ...x, status: "published", publishedAt: new Date().toISOString() }))}>
+          {p.engagement.access === "public" ? "Publish to the public library" : "Publish as a private link"}
+        </button>
+      ) : (
+        <FullAccountNeeded next={`/studio/edit/?id=${p.id}&step=publish`}>
+          Your draft is saved. To publish it, you need a full account.
+        </FullAccountNeeded>
+      )}
     </div>
   );
 }

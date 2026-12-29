@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FEATURED, FEATURED_IDS } from "@/content/design-fictions";
 import { EXAMPLE } from "./seed";
+import { profileFrom } from "./profile";
 import { ensureSomeone, supabase, useAuth } from "./supabase";
 import { getTemplate } from "./templates";
 import type { Annotation, AnnotationKind, ForkOf, Passage, Project, ReactionKind, ReactionTally, TemplateId } from "./types";
@@ -282,9 +283,14 @@ async function insertArtifact(columns: Partial<Columns>): Promise<string> {
   return data!.id;
 }
 
-export function createProject(templateId: TemplateId = "licence"): Promise<string> {
+/** New artifacts start with the name and organization on the account, which the creator can change. */
+export async function createProject(templateId: TemplateId = "licence"): Promise<string> {
   const t = getTemplate(templateId);
+  const meta = (await supabase().auth.getSession()).data.session?.user.user_metadata;
+  const name = typeof meta?.display_name === "string" ? meta.display_name.trim().slice(0, 200) : "";
   return insertArtifact({
+    creator_name: name,
+    creator_org: profileFrom(meta).organization,
     template_id: templateId,
     title: t.defaultTitle,
     passages: t.starter.map((p) => ({ ...p, id: uid("ps_") })),

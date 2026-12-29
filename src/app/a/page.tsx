@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArtifactView, type PassageDecor } from "@/components/artifact-view";
 import { Loading, NotFound, Problem } from "@/components/ui";
 import { addAnnotation, deleteAnnotation, toggleReaction, useArtifactPage, type ArtifactPage } from "@/lib/store";
-import { SignInNeeded } from "@/lib/supabase";
+import { SignInNeeded, useAuth } from "@/lib/supabase";
 import { SITE } from "@/lib/site";
 import { KIND_META } from "@/lib/annotation-meta";
 import type { Annotation, AnnotationKind, Milestone, Passage, Project, ReactionKind, ReactionTally } from "@/lib/types";
@@ -159,6 +159,11 @@ function PassagePanel({
   const [kind, setKind] = useState<AnnotationKind>(kinds[0] ?? "question");
   const [text, setText] = useState("");
   const [name, setName] = useState(() => (typeof window !== "undefined" ? localStorage.getItem(NAME_KEY) ?? "" : ""));
+  // Suggest the account's name, unless they've already chosen one here (or chosen to leave it blank).
+  const accountName = useAuth().name;
+  useEffect(() => {
+    if (accountName && localStorage.getItem(NAME_KEY) === null) setName(accountName);
+  }, [accountName]);
 
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Error | null>(null);

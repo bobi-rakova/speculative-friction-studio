@@ -12,7 +12,7 @@ import { getTemplate } from "@/lib/templates";
 
 function Studio() {
   const router = useRouter();
-  const { email } = useAuth();
+  const { email, name, fullAccount } = useAuth();
   const { data, error, loading, reload } = useMyArtifacts();
   const [old, setOld] = useState(browserArtifacts);
   const [busy, setBusy] = useState(false);
@@ -51,7 +51,9 @@ function Studio() {
       <section className="mx-auto max-w-6xl px-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted">
-            Signed in as {email} · <button className="underline underline-offset-4 hover:text-ink" onClick={() => signOut()}>Sign out</button>
+            Signed in as {name ?? email}{fullAccount ? "" : " (guest)"} ·{" "}
+            <Link href="/account/" className="underline underline-offset-4 hover:text-ink">{fullAccount ? "Account" : "Add a password to publish"}</Link> ·{" "}
+            <button className="underline underline-offset-4 hover:text-ink" onClick={() => signOut()}>Sign out</button>
           </p>
           <Link href="/studio/new/" className="btn-primary">New artifact</Link>
         </div>
