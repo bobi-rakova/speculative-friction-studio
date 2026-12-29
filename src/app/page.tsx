@@ -86,7 +86,7 @@ export default function Home() {
         <h2 className="mt-2 max-w-2xl text-3xl font-semibold">A future you can&apos;t have a dialogue with doesn&apos;t change your mind about the present</h2>
         <p className="mt-4 max-w-2xl text-ink-soft">
           AI scenarios persuade with a thought experiment (the paperclip maximizer), a borrowed history (a new Manhattan Project), a vivid image (a country of geniuses in a datacenter), a choice of endings (race or slowdown) and a memo from the future (the 2028 crisis).
-          Hover over the dots to explore existing scenarios imagined in public through books, essays, government reports, papers, etc.
+          
           <br /><br />
           Most AI foresight — trend reports, scenario decks, board memos — describes what might happen at a level no
           one can act on. Our vision is that dialogue toward prosocial goals needs to make frictions visible and engage
@@ -101,7 +101,7 @@ export default function Home() {
           <li>Foster human-centered AI design interfaces and innovation</li>
         </ul>
         <p className="mt-10 text-sm font-medium text-muted">
-          
+          Hover over the dots to explore existing scenarios imagined in public through books, essays, government reports, papers, etc.
         </p>
         <ScenarioTimeline />
         <p className="mt-3 max-w-2xl font-medium">
